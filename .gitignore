@@ -1,0 +1,9 @@
+# публічний репозиторій: тут тільки сторінка. Бот, токен і стан сюди не кладемо.
+token.txt
+url.txt
+state.json
+state.json.tmp
+state.json.bad
+bot.py
+*.log
+__pycache__/

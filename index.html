@@ -1,0 +1,1679 @@
+<!doctype html>
+<html lang="uk" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#E3EAF0" id="theme-color">
+<title>Наліт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=Sofia+Sans+Extra+Condensed:wght@800&display=swap" rel="stylesheet">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{
+  --bg:#E3EAF0; --panel:#F5F8FB; --text:#12222F; --text2:#526676; --line:#C2CED8;
+  --steel:#4F7089; --yel:#EDB100; --on-steel:#F5F8FB; --on-yel:#12222F; --danger:#A8321F;
+  --fh:'Sofia Sans Extra Condensed','Arial Narrow','Roboto Condensed',sans-serif;
+  --fb:'Golos Text',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+}
+:root[data-theme="dark"]{
+  --bg:#0D1823; --panel:#152536; --text:#E4ECF2; --text2:#93A7B8; --line:#2B4055;
+  --steel:#86A8C1; --yel:#F5BC2A; --on-steel:#0D1823; --on-yel:#0D1823; --danger:#FF9B8A;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 var(--fb);-webkit-tap-highlight-color:transparent;overscroll-behavior-y:none}
+body.locked{overflow:hidden}
+h1,h2,h3,p,ul,ol,dl,dd,dt{margin:0}
+ul,ol{padding:0;list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation;text-align:inherit}
+:focus{outline:none}
+:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+[hidden]{display:none!important}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+.app{max-width:520px;margin:0 auto;padding:14px 12px calc(86px + env(safe-area-inset-bottom))}
+h1{font:800 36px/1 var(--fh);letter-spacing:.01em}
+h2{font:800 26px/1.05 var(--fh);letter-spacing:.01em;margin:0 0 8px}
+h3{font:600 15px/1.3 var(--fb);margin:14px 0 6px}
+.sub{color:var(--text2);font-size:14px;margin-top:2px}
+.note{color:var(--text2);font-size:14px;margin:6px 2px 0}
+.top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:12px;min-height:48px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.panel>h2:first-child{margin-top:-2px}
+
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden;flex:none}
+.seg button{min-height:44px;padding:0 14px;font-weight:500;color:var(--text2);text-align:center}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:var(--steel);color:var(--on-steel)}
+.seg button:focus-visible{outline-offset:-3px}
+.seg.wide{display:flex;margin-bottom:12px}
+.seg.wide button{flex:1;padding:0 6px;font-size:14.5px}
+
+/* прилад */
+.inst{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:center}
+.alt svg{display:block;width:100%;height:auto;max-width:270px;margin:0 auto}
+.a-bez{fill:var(--panel);stroke:var(--line);stroke-width:2}
+.a-face{fill:var(--bg);stroke:var(--line);stroke-width:1}
+.a-tk{stroke:var(--text2);stroke-width:1.3}
+.a-tk.mj{stroke:var(--text);stroke-width:2.6}
+.a-dg{font:800 33px var(--fh);fill:var(--text);text-anchor:middle;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round;paint-order:stroke}
+.a-bug{fill:var(--yel);stroke:var(--on-yel);stroke-width:.6}
+.a-win{fill:var(--panel);stroke:var(--line);stroke-width:1.5}
+.a-win.ok{stroke:var(--yel);stroke-width:3}
+.a-wv{font:800 25px var(--fh);fill:var(--text);text-anchor:middle}
+.a-needle{fill:var(--text);transform-origin:120px 120px;transition:transform .7s cubic-bezier(.3,1.35,.5,1)}
+.a-hub{fill:var(--steel);stroke:var(--panel);stroke-width:2}
+.stats{display:grid;gap:12px}
+.stats dt{font-size:13px;line-height:1.2;color:var(--text2)}
+.stats dd{font:800 36px/1 var(--fh);margin-top:2px;white-space:nowrap}
+.stats dd small{font:500 13px/1 var(--fb);color:var(--text2);margin:0 5px 0 3px}
+.rank{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px}
+.rank-row{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rank-name{font:800 25px/1.05 var(--fh)}
+.rank-next{font-size:13px;color:var(--text2);text-align:right}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--steel);border-radius:4px;transition:width .5s}
+.hint{margin:0 2px 14px;color:var(--text2);font-size:15px}
+.flag{display:inline-block;background:var(--yel);color:var(--on-yel);font-weight:600;font-size:13px;line-height:1.2;padding:3px 8px;border-radius:4px}
+
+/* рядки з галочкою */
+.item{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:62px;padding:10px 12px;margin-bottom:6px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.item.slim{min-height:48px;padding:8px 12px}
+.box{width:28px;height:28px;border:2px solid var(--steel);border-radius:6px;display:grid;place-items:center;background:var(--bg)}
+[aria-checked="true"]>.box{background:var(--steel)}
+[aria-checked="true"]>.box::after{content:"";width:13px;height:7px;border-left:3px solid var(--on-steel);border-bottom:3px solid var(--on-steel);transform:translateY(-2px) rotate(-45deg)}
+.item .t{display:block;font-weight:600}
+.item .d{display:block;color:var(--text2);font-size:14px;line-height:1.3;margin-top:1px}
+.item .tm{font:800 23px/1 var(--fh);color:var(--text2);white-space:nowrap}
+.item .q{color:var(--text2);font-size:14px;text-align:right;max-width:150px}
+
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;padding:10px 16px;margin-top:10px;border-radius:8px;border:1.5px solid var(--steel);background:var(--panel);font-weight:600;text-align:center}
+.btn.pri{background:var(--steel);color:var(--on-steel)}
+.btn.danger{border-color:var(--danger);color:var(--danger)}
+.btn.small{display:inline-flex;width:auto;min-height:44px;font-size:14.5px;padding:8px 14px}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* нижні вкладки */
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--panel);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabs-in{max-width:520px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabs button{position:relative;min-height:62px;display:grid;justify-items:center;align-content:center;gap:3px;font-size:13px;font-weight:500;color:var(--text2);text-align:center}
+.tabs button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-current="page"]{color:var(--text);font-weight:600}
+.tabs button[aria-current="page"]::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;background:var(--steel);border-radius:0 0 3px 3px}
+.tabs button:focus-visible{outline-offset:-4px}
+
+/* їжа */
+.fast p{font-weight:600}
+.fast.on{border-left:6px solid var(--yel)}
+.sw{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;min-height:48px;padding:6px 0;border-top:1px solid var(--line)}
+.sw i{width:46px;height:28px;border-radius:14px;background:var(--line);position:relative;transition:background .2s}
+.sw i::after{content:"";position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--panel);box-shadow:0 0 0 1px var(--line);transition:transform .2s}
+.sw[aria-checked="true"] i{background:var(--steel)}
+.sw[aria-checked="true"] i::after{transform:translateX(18px)}
+details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;color:var(--text2);font-size:14.5px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;margin:3px 6px 3px 0;border:1px solid var(--line);border-radius:20px;background:var(--bg);font-size:14.5px;line-height:1.2}
+button.chip{border-color:var(--steel)}
+span.chip{color:var(--text2);border-style:dashed}
+.tog{display:inline-flex;align-items:center;min-height:44px;padding:6px 14px;margin:3px 6px 3px 0;border:1.5px solid var(--line);border-radius:22px;background:var(--bg);font-size:15px}
+.tog[aria-pressed="true"]{background:var(--steel);border-color:var(--steel);color:var(--on-steel);font-weight:600}
+.meal{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;align-items:start;padding:6px 0;border-top:1px solid var(--line)}
+.meal:first-of-type{border-top:0}
+.meal>b{font-weight:500;color:var(--text2);font-size:14px;padding-top:12px}
+.dayname{font:800 23px/1 var(--fh);margin:16px 0 2px}
+.dayname:first-child{margin-top:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:54px;padding:8px 0;border-top:1px solid var(--line)}
+.row .t{font-weight:600}
+.row .d{display:block;color:var(--text2);font-size:14px}
+.row .tm{font:800 22px/1 var(--fh);color:var(--text2);white-space:nowrap}
+.tl li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;padding:9px 0;border-top:1px solid var(--line)}
+.tl li:first-child{border-top:0}
+.tl .m{font:800 23px/1.15 var(--fh);color:var(--steel);white-space:nowrap}
+.tl b{font-weight:600}
+.dots li{position:relative;padding:5px 0 5px 18px}
+.dots li::before{content:"";position:absolute;left:3px;top:13px;width:7px;height:7px;background:var(--steel);border-radius:2px}
+
+/* картка страви */
+.sheet{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.sheet-in{max-width:520px;margin:0 auto;padding:10px 12px calc(28px + env(safe-area-inset-bottom))}
+.back{display:inline-flex;align-items:center;min-height:48px;padding:0 14px 0 6px;font-weight:600;color:var(--steel)}
+.kv{display:flex;flex-wrap:wrap;gap:6px 16px;margin:8px 0 2px;color:var(--text2);font-size:14.5px}
+.kv b{font:800 23px/1 var(--fh);color:var(--text);margin-right:4px}
+.ing li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.ing li:first-child{border-top:0}
+.ing span:last-child{color:var(--text2);text-align:right}
+.steps li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.steps .n{font:800 28px/1 var(--fh);color:var(--steel)}
+
+/* шлях */
+.ladder li{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:46px;padding:6px 0;border-top:1px solid var(--line)}
+.ladder li:first-child{border-top:0}
+.ladder .h{font:800 23px/1 var(--fh);color:var(--text2)}
+.ladder .nm{color:var(--text2)}
+.ladder .done .nm,.ladder .cur .nm{color:var(--text)}
+.ladder .cur .nm{font-weight:600}
+.ladder .done .h,.ladder .cur .h{color:var(--steel)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.grid .hd{font-size:12.5px;color:var(--text2);text-align:center}
+.cell{position:relative;aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);border-radius:6px;font:800 21px/1 var(--fh);color:var(--text2)}
+.cell.f{background:var(--steel);border-color:var(--steel);color:var(--on-steel)}
+.cell.s{border:2.5px solid var(--steel);color:var(--text)}
+.cell.l{border:2px dashed var(--text2);color:var(--text)}
+.cell.fut{opacity:.35}
+.cell.now{box-shadow:0 0 0 2.5px var(--yel)}
+.cell.cov::after{content:"";position:absolute;right:4px;top:4px;width:7px;height:7px;border-radius:50%;background:var(--yel);box-shadow:0 0 0 1px var(--on-yel)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:13.5px;color:var(--text2)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .cell{width:20px;aspect-ratio:1;border-radius:4px}
+.report{width:100%;min-height:200px;margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:14px/1.4 var(--fb);resize:vertical}
+
+.toast{position:fixed;left:50%;top:calc(12px + env(safe-area-inset-top));z-index:50;width:max-content;max-width:min(92vw,480px);transform:translate(-50%,-160%);background:var(--text);color:var(--bg);padding:12px 16px;border-radius:10px;border-left:6px solid var(--yel);font-weight:600;transition:transform .25s;pointer-events:none}
+.toast.show{transform:translate(-50%,0)}
+.sync{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:25;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 12px;font-size:13px;color:var(--text2)}
+
+@media (max-width:350px){
+  .app{padding-left:8px;padding-right:8px}
+  .panel{padding:12px 10px}
+  .stats dd{font-size:31px}
+  .item{gap:9px;padding:10px 9px}
+  .seg button{padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+
+  <section id="v-today" class="view">
+    <header class="top">
+      <div>
+        <h1>Наліт</h1>
+        <p class="sub" id="t-date"></p>
+      </div>
+      <div class="seg" role="group" aria-label="Який день відмічати">
+        <button type="button" data-act="day" data-v="-1" id="d-y">Вчора</button>
+        <button type="button" data-act="day" data-v="0" id="d-t">Сьогодні</button>
+      </div>
+    </header>
+    <div class="panel inst">
+      <div class="alt" id="alt"></div>
+      <dl class="stats">
+        <div><dt>Загальний наліт</dt><dd id="s-total"></dd></div>
+        <div><dt>Серія вильотів</dt><dd id="s-streak"></dd></div>
+        <div><dt>Запасні дні</dt><dd id="s-spare"></dd></div>
+      </dl>
+      <div class="rank">
+        <div class="rank-row"><span class="rank-name" id="r-name"></span><span class="rank-next" id="r-next"></span></div>
+        <div class="bar" id="r-bar" role="progressbar" aria-label="До наступного звання" aria-valuemin="0" aria-valuemax="100"><i id="r-fill"></i></div>
+      </div>
+    </div>
+    <p class="hint" id="t-hint"></p>
+    <h2 id="t-status"></h2>
+    <div id="t-list"></div>
+    <button type="button" class="btn pri" id="t-submit" data-act="submit" data-f="submit"></button>
+    <p class="note" id="t-submit-note"></p>
+    <button type="button" class="btn" id="t-leave" data-act="leave" data-f="leave"></button>
+    <p class="note" id="t-leave-note"></p>
+  </section>
+
+  <section id="v-food" class="view" hidden></section>
+  <section id="v-scheme" class="view" hidden></section>
+  <section id="v-path" class="view" hidden></section>
+</div>
+
+<nav class="tabs" aria-label="Розділи">
+  <div class="tabs-in">
+    <button type="button" id="tab-today" data-act="tab" data-v="today" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l4-5"/><path d="M12 3v2M21 12h-2M3 12h2"/></svg><span>Сьогодні</span>
+    </button>
+    <button type="button" id="tab-food" data-act="tab" data-v="food">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M9 4v4M14 3v5"/></svg><span>Їжа</span>
+    </button>
+    <button type="button" id="tab-scheme" data-act="tab" data-v="scheme">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Схема</span>
+    </button>
+    <button type="button" id="tab-path" data-act="tab" data-v="path">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11l7-5 7 5M5 17l7-5 7 5"/></svg><span>Шлях</span>
+    </button>
+  </div>
+</nav>
+
+<div class="sheet" id="sheet" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="sync" id="sync" hidden>Звіряю дані…</div>
+
+<script id="core">
+/* ===== NalitCore: логіка гри й дані. Без DOM, щоб перевіряти тестами. ===== */
+(function (root) {
+  'use strict';
+
+  var K = { ITEMS: 10, ITEM_MIN: 6, NEED: 7, SPARE_EVERY: 7, SPARE_MAX: 2, SPECIAL_MIN: 30 };
+
+  /* ---------- дати: день = ціле число днів від 1970-01-01 ---------- */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function ymd(y, m, d) { return Math.round(Date.UTC(y, m - 1, d) / 864e5); }
+  function dnum(iso) { var p = iso.split('-'); return ymd(+p[0], +p[1], +p[2]); }
+  function parts(n) { var d = new Date(n * 864e5); return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate() }; }
+  function diso(n) { var p = parts(n); return p.y + '-' + pad(p.m) + '-' + pad(p.d); }
+  function dow(n) { return ((n % 7) + 11) % 7; }            // 0 неділя … 6 субота
+  function weekStart(n) { return n - ((dow(n) + 6) % 7); }  // понеділок цього тижня
+  function isoOf(date) { return date.getFullYear() + '-' + pad(date.getMonth() + 1) + '-' + pad(date.getDate()); }
+
+  var MON_GEN = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+  var DOW_FULL = ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'п’ятниця', 'субота'];
+  var DOW_SHORT = ['нд', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+  function dayLabel(n) { var p = parts(n); return p.d + ' ' + MON_GEN[p.m - 1]; }
+  function shortDate(n) { var p = parts(n); return pad(p.d) + '.' + pad(p.m); }
+  function plural(n, one, few, many) {
+    var a = n % 10, b = n % 100;
+    if (a === 1 && b !== 11) return one;
+    if (a >= 2 && a <= 4 && (b < 12 || b > 14)) return few;
+    return many;
+  }
+  function hm(min) {
+    var h = Math.floor(min / 60), m = min % 60;
+    return h ? h + ' год' + (m ? ' ' + m + ' хв' : '') : m + ' хв';
+  }
+
+  /* ---------- запис дня: маска 10 пунктів (hex) + прапорці L, P, N ---------- */
+  /* L — звільнення, P — піст увімкнено вручну, N — піст вимкнено вручну */
+  var EMPTY = { m: 0, L: false, F: null };
+  function parseDay(s) {
+    var m = /^([0-9a-f]{1,3})([LPN]*)$/.exec(s || '');
+    if (!m) return { m: 0, L: false, F: null };
+    return { m: parseInt(m[1], 16) & 1023, L: m[2].indexOf('L') >= 0, F: m[2].indexOf('P') >= 0 ? 1 : m[2].indexOf('N') >= 0 ? 0 : null };
+  }
+  function fmtDay(r) {
+    var s = (r.m & 1023).toString(16) + (r.L ? 'L' : '') + (r.F === 1 ? 'P' : r.F === 0 ? 'N' : '');
+    return s === '0' ? '' : s;
+  }
+  function bits(m) { var c = 0; while (m) { c += m & 1; m >>= 1; } return c; }
+  function flatten(months) {
+    var out = {}, ym, dd, r;
+    for (ym in months) {
+      if (!months[ym] || !months[ym].d) continue;
+      for (dd in months[ym].d) {
+        r = parseDay(months[ym].d[dd]);
+        if (r.m || r.L || r.F !== null) out[ym + '-' + pad(+dd)] = r;
+      }
+    }
+    return out;
+  }
+
+  /* ---------- гра: проходимо всі дні від першого запису до сьогодні ---------- */
+  function replay(days, todayIso) {
+    var t = dnum(todayIso), first = null, k, n, r;
+    var res = { streak: 0, best: 0, spare: 0, flights: 0, items: 0, status: {}, covered: {}, leaveWeek: {}, first: null };
+    for (k in days) {
+      r = days[k]; n = dnum(k);
+      if (n > t) continue;
+      res.items += bits(r.m);
+      if ((r.m || r.L) && (first === null || n < first)) first = n;
+    }
+    if (first === null) return res;
+    res.first = diso(first);
+    for (n = first; n <= t; n++) {
+      var iso = diso(n), rec = days[iso] || EMPTY, c = bits(rec.m);
+      if (c >= K.NEED) {                                  // зарахований виліт
+        res.flights++; res.streak++;
+        if (res.streak > res.best) res.best = res.streak;
+        if (res.flights % K.SPARE_EVERY === 0 && res.spare < K.SPARE_MAX) res.spare++;
+        res.status[iso] = 'f';
+        continue;
+      }
+      var ws = weekStart(n);
+      if (rec.L && res.leaveWeek[ws] === undefined) {     // звільнення: раз на тиждень, серію не чіпає
+        res.leaveWeek[ws] = iso; res.status[iso] = 'l';
+        continue;
+      }
+      res.status[iso] = c ? 's' : 'e';
+      if (n === t) continue;                              // сьогодні ще триває
+      if (res.spare > 0) { res.spare--; res.covered[iso] = true; }   // запасний день закрив пропуск
+      else res.streak = 0;
+    }
+    return res;
+  }
+  function minutes(R, specials) { return R.items * K.ITEM_MIN + (specials || 0) * K.SPECIAL_MIN; }
+  function leaveState(days, iso, todayIso) {
+    var rec = days[iso] || EMPTY;
+    if (bits(rec.m) >= K.NEED) return { can: false, on: false, why: 'flight' };
+    var holder = replay(days, todayIso).leaveWeek[weekStart(dnum(iso))];
+    if (holder === iso) return { can: true, on: true };
+    if (holder !== undefined) return { can: false, on: false, why: 'used', holder: holder };
+    return { can: true, on: false };
+  }
+
+  /* ---------- звання ---------- */
+  var RANKS = [
+    { h: 0, n: 'Абітурієнт' }, { h: 5, n: 'Курсант, 1 курс' }, { h: 15, n: 'Перший самостійний виліт' },
+    { h: 30, n: 'Курсант, 2 курс' }, { h: 50, n: 'Льотчик 3 класу' }, { h: 80, n: 'Льотчик 2 класу' },
+    { h: 120, n: 'Льотчик 1 класу' }, { h: 180, n: 'Льотчик-снайпер' }
+  ];
+  function rankIndex(min) { var i = 0, j; for (j = 0; j < RANKS.length; j++) if (min >= RANKS[j].h * 60) i = j; return i; }
+  function rankProgress(min, idx) {
+    var nx = RANKS[idx + 1];
+    if (!nx) return { next: null, left: 0, frac: 1 };
+    var a = RANKS[idx].h * 60, b = nx.h * 60;
+    return { next: nx, left: Math.max(0, b - min), frac: Math.max(0, Math.min(1, (min - a) / (b - a))) };
+  }
+
+  /* ---------- пости: православний календар, старий стиль, дати в сучасному календарі ---------- */
+  /* Великдень: юліанська пасхалія + 13 днів (правильно для 1900–2099). */
+  function easter(y) {
+    var a = y % 4, b = y % 7, c = y % 19, d = (19 * c + 15) % 30, e = (2 * a + 4 * b - d + 34) % 7, f = d + e + 114;
+    return ymd(y, Math.floor(f / 31), (f % 31) + 1) + 13;
+  }
+  function fastPeriods(y) {
+    var e = easter(y);
+    return [
+      { id: 'epiph', n: 'Надвечір’я Богоявлення', one: true, a: ymd(y, 1, 18), b: ymd(y, 1, 18) },
+      { id: 'great', n: 'Великий піст', a: e - 48, b: e - 1 },
+      { id: 'petr', n: 'Петрів піст', a: e + 57, b: ymd(y, 7, 11) },
+      { id: 'dorm', n: 'Успенський піст', a: ymd(y, 8, 14), b: ymd(y, 8, 27) },
+      { id: 'behead', n: 'Усікновення глави Івана Хрестителя', one: true, a: ymd(y, 9, 11), b: ymd(y, 9, 11) },
+      { id: 'cross', n: 'Воздвиження Хреста Господнього', one: true, a: ymd(y, 9, 27), b: ymd(y, 9, 27) },
+      { id: 'nativ', n: 'Різдвяний піст', a: ymd(y, 11, 28), b: ymd(y + 1, 1, 6) }
+    ].filter(function (p) { return p.a <= p.b; });
+  }
+  function calendarFast(n) {
+    var y = parts(n).y, list = fastPeriods(y - 1).concat(fastPeriods(y)), i;
+    for (i = 0; i < list.length; i++) if (n >= list[i].a && n <= list[i].b) return list[i];
+    return null;
+  }
+  function nextFast(n) {
+    var y = parts(n).y, list = fastPeriods(y).concat(fastPeriods(y + 1)), best = null, i;
+    for (i = 0; i < list.length; i++) if (list[i].a > n && (!best || list[i].a < best.a)) best = list[i];
+    return best;
+  }
+  /* set: {d: молочне можна, f: рибу можна, w: середа і п’ятниця}; override: null, 1 або 0 */
+  function fastInfo(n, set, override) {
+    set = set || {};
+    var cal = calendarFast(n), auto = cal, w = dow(n), nx, m, line;
+    if (!auto && set.w && (w === 3 || w === 5)) auto = { id: 'wf', n: DOW_FULL[w], one: true, a: n, b: n };
+    var on = override === 1 ? true : override === 0 ? false : !!auto;
+    if (auto) {
+      line = auto.id === 'wf' ? 'Сьогодні пісний день: ' + auto.n
+        : auto.one ? 'Сьогодні одноденний піст: ' + auto.n
+        : 'Сьогодні ' + auto.n + ', до ' + dayLabel(auto.b);
+      if (!on) line += '. На сьогодні вимкнено вручну';
+    } else {
+      nx = nextFast(n);
+      if (set.w) {
+        for (m = n + 1; m < nx.a; m++) if (dow(m) === 3 || dow(m) === 5) { nx = { id: 'wf', n: 'пісний день, ' + DOW_FULL[dow(m)], a: m, b: m }; break; }
+      }
+      line = (on ? 'Піст на сьогодні ввімкнено вручну. За календарем наступний з ' : 'Посту немає, наступний з ') + dayLabel(nx.a) + ': ' + nx.n;
+    }
+    return { on: on, auto: !!auto, period: auto, next: nx || null, line: line + '.' };
+  }
+  function modeOf(fastOn, set) {
+    set = set || {};
+    var m = { fast: !!fastOn, dairy: set.d !== false, fish: set.f !== false };
+    m.key = !m.fast ? 'n' : m.fish ? 'ff' : 'fn';
+    return m;
+  }
+
+  /* ---------- злиття локальних і хмарних даних: новіше перемагає, стирання не воскресає ---------- */
+  function mergeStores(L, Cd) {
+    var out = { meta: null, months: {}, push: [], del: [], changed: false };
+    var lm = L.meta || null, cm = Cd.meta || null, lt = lm ? lm.t || 0 : 0, ct = cm ? cm.t || 0 : 0;
+    var w = Math.max(lm ? lm.w || 0 : 0, cm ? cm.w || 0 : 0), seen = {}, ym;
+    if (cm && ct > lt) { out.meta = cm; out.changed = true; }
+    else { out.meta = lm; if (lm && lt > ct) out.push.push('meta'); }
+    for (ym in L.months) seen[ym] = 1;
+    for (ym in Cd.months) seen[ym] = 1;
+    for (ym in seen) {
+      var l = L.months[ym] || null, c = Cd.months[ym] || null;
+      if (l && (l.t || 0) <= w) { l = null; out.changed = true; }
+      if (c && (c.t || 0) <= w) { c = null; out.del.push('m_' + ym); }
+      if (l && (!c || (l.t || 0) > (c.t || 0))) { out.months[ym] = l; out.push.push('m_' + ym); }
+      else if (c) { out.months[ym] = c; if (!l || (c.t || 0) > (l.t || 0)) out.changed = true; }
+    }
+    return out;
+  }
+
+  /* ---------- продукти ---------- */
+  /* g — група у списках; base — завжди є вдома, у списку «Що є вдома» не показуємо */
+  var PGROUPS = ['Білкове', 'Молочне', 'Крупи і хліб', 'Овочі й гриби', 'Фрукти та інше'];
+  /* u — у чому рахуємо покупку: g грами, pc штуки, can банки, l мілілітри в літри; q1 — досить однієї упаковки */
+  var P = {
+    chicken: { n: 'куряче філе', g: 0, meat: 1, u: 'g' },
+    fish: { n: 'хек або минтай', g: 0, fish: 1, u: 'g', sn: 'заморожені тушки без голови' },
+    tuna: { n: 'тунець консервований', g: 0, fish: 1, u: 'can', sn: 'у власному соку' },
+    eggs: { n: 'яйця', g: 0, u: 'pc' },
+    beans: { n: 'квасоля консервована', g: 0, u: 'can' },
+    lentils: { n: 'сочевиця', g: 0, u: 'g', sn: 'зелена' },
+    hummus: { n: 'хумус', g: 0, q1: '1 упаковка' },
+    nuts: { n: 'горіхи', g: 0, u: 'g', sn: 'волоські' },
+    milk: { n: 'молоко', g: 1, dairy: 1, u: 'l' },
+    yogurt: { n: 'йогурт без цукру', g: 1, dairy: 1, u: 'g' },
+    cottage: { n: 'сир кисломолочний', g: 1, dairy: 1, u: 'g' },
+    buckwheat: { n: 'гречка', g: 2, u: 'g' },
+    rice: { n: 'рис', g: 2, u: 'g', sn: 'довгий' },
+    oats: { n: 'вівсяні пластівці', g: 2, u: 'g' },
+    bread: { n: 'хліб цільнозерновий', g: 2, q1: '1 буханка' },
+    cabbage: { n: 'капуста', g: 3, u: 'head' },
+    carrot: { n: 'морква', g: 3, u: 'pc' },
+    onion: { n: 'цибуля', g: 3, u: 'pc' },
+    garlic: { n: 'часник', g: 3, q1: '1 головка' },
+    tomato: { n: 'помідори', g: 3, u: 'pc' },
+    cucumber: { n: 'огірки', g: 3, u: 'pc' },
+    pepper: { n: 'перець солодкий', g: 3, u: 'pc' },
+    zucchini: { n: 'кабачок', g: 3, u: 'pc' },
+    potato: { n: 'картопля', g: 3, u: 'g' },
+    mushrooms: { n: 'печериці', g: 3, u: 'g' },
+    greens: { n: 'зелень', g: 3, q1: '1 пучок' },
+    banana: { n: 'банани', g: 4, u: 'pc' },
+    apple: { n: 'яблука', g: 4, u: 'pc' },
+    lemon: { n: 'лимон', g: 4, u: 'pc' },
+    paste: { n: 'томатна паста', g: 4, q1: '1 маленька банка' },
+    oil: { n: 'олія', base: 1 },
+    salt: { n: 'сіль', base: 1 },
+    bpepper: { n: 'перець чорний мелений', base: 1 },
+    water: { n: 'вода', base: 1 }
+  };
+
+  /* ---------- рецепти ---------- */
+  /* c: b сніданок, p заготовка, d вечеря, s перекус. t — хвилини. ing: [продукт, кількість, не обов’язково, своя назва].
+     Продукт масивом = підійде будь-який із них. */
+  var CATS = { b: 'Сніданок за 5–10 хвилин', p: 'Заготовка на кілька днів', d: 'Вечеря за 15 хвилин', s: 'Перекус' };
+  var CAT_ORDER = ['b', 'p', 'd', 's'];
+  var RECIPES = [
+    { id: 'omelette_veg', n: 'Омлет з овочами', c: 'b', t: 10, por: '2 порції', keep: 'Їж одразу, не зберігай.',
+      ing: [['eggs', '4 шт.'], ['tomato', '1 шт.'], ['pepper', 'половина'], ['milk', '4 ст. л.', 1], ['oil', '1 ч. л.'], ['salt', 'щіпка']],
+      steps: [
+        'Помідор і перець наріж кубиками.',
+        'Яйця розбий у миску, додай сіль і молоко, якщо є. Збий виделкою.',
+        'Розігрій сковорідку з олією на середньому вогні. Овочі обсмаж 2 хвилини.',
+        'Влий яйця, накрий кришкою, зменш вогонь до малого.',
+        'Готуй 4–5 хвилин. Готово, коли верх схопився і не рідкий.'
+      ] },
+    { id: 'eggs_tomato', n: 'Яєчня з помідорами', c: 'b', t: 8, por: '2 порції', keep: 'Їж одразу, не зберігай.',
+      ing: [['eggs', '4 шт.'], ['tomato', '2 шт.'], ['oil', '1 ч. л.'], ['salt', 'щіпка'], ['greens', 'кілька гілочок', 1]],
+      steps: [
+        'Помідори наріж часточками.',
+        'Розігрій сковорідку з олією на середньому вогні. Помідори обсмаж 2–3 хвилини, доки не пустять сік.',
+        'Розбий яйця поверх помідорів, посоли, накрий кришкою.',
+        'Готуй 3–4 хвилини. Готово, коли білок став білим і не тремтить.',
+        'Посип зеленню.'
+      ] },
+    { id: 'oats_overnight', n: 'Вівсянка з вечора', c: 'b', t: 5, tn: '5 хв увечері і ніч у холодильнику', por: '2 порції', dairy: 1,
+      keep: 'У холодильнику до 2 днів.',
+      ing: [['oats', '1 склянка (100 г)'], [['milk', 'yogurt'], '1 склянка (250 мл)', 0, 'молоко або йогурт без цукру'], ['banana', '1 шт.'], ['nuts', 'жменя', 1]],
+      steps: [
+        'Увечері змішай у банці або контейнері пластівці з молоком чи йогуртом.',
+        'Закрий кришкою і постав у холодильник на ніч, щонайменше на 6 годин.',
+        'Вранці наріж банан, додай горіхи, перемішай. Гріти не треба.'
+      ] },
+    { id: 'oats_stove', n: 'Вівсянка на плиті', c: 'b', t: 7, por: '1 порція', keep: 'Їж одразу.',
+      ing: [['oats', 'пів склянки (50 г)'], ['water', '1 склянка'], ['banana', '1 шт.'], ['salt', 'щіпка'], ['nuts', 'жменя', 1]],
+      steps: [
+        'У маленькій каструлі доведи до кипіння склянку води з щіпкою солі.',
+        'Всип пластівці, зменш вогонь до малого.',
+        'Вари 5 хвилин і помішуй, щоб не пригоріло. Пластівцям швидкого приготування досить 2–3 хвилин.',
+        'Готово, коли каша загусла, а пластівці м’які.',
+        'Додай нарізаний банан і горіхи.',
+        'У мікрохвильовці: глибока миска, пластівці з водою, 2 хвилини на повній потужності, перемішай, ще 1 хвилина. Стеж, щоб каша не втекла.'
+      ] },
+
+    { id: 'chicken_baked', n: 'Запечена курка', c: 'p', t: 40, por: '4 порції', meat: 1,
+      keep: 'У холодильнику до 3 днів у закритому контейнері. Розігрівай до гарячого.',
+      ing: [['chicken', '800 г (3–4 шматки)'], ['oil', '1 ст. л.'], ['salt', '1 ч. л. без гірки'], ['bpepper', 'щіпка'], ['garlic', '2 зубчики', 1]],
+      steps: [
+        'Увімкни духовку на 200 °C. Форму застели пергаментом.',
+        'Філе обсуши паперовим рушником. Товсті шматки розріж уздовж, щоб усі були завтовшки 2–3 см.',
+        'Натри сіллю, перцем і олією. Часник натри на тертці й розмаж по курці.',
+        'Виклади в один шар і постав у гарячу духовку на 25 хвилин.',
+        'Перевір: розріж найтовщий шматок. Усередині біле, сік прозорий — готово. Якщо рожеве, постав ще на 5 хвилин і перевір знову.',
+        'Дай постояти 5 хвилин. Остиглу курку переклади в контейнер і постав у холодильник.',
+        'Після сирої курки помий із засобом руки, ніж і дошку.'
+      ] },
+    { id: 'fish_baked', n: 'Запечена риба (хек або минтай)', c: 'p', t: 35, por: '4 порції', fish: 1,
+      keep: 'У холодильнику до 2 днів у закритому контейнері.',
+      ing: [['fish', '800 г, тушки без голови'], ['oil', '1 ст. л.'], ['salt', '1 ч. л. без гірки'], ['bpepper', 'щіпка'], ['lemon', 'половина', 1]],
+      steps: [
+        'Заморожену рибу звечора переклади з морозилки в холодильник у мисці. На столі не розморожуй.',
+        'Увімкни духовку на 200 °C. Форму застели пергаментом.',
+        'Рибу промий, зріж ножицями плавники, обсуши паперовим рушником. Великі тушки розріж навпіл.',
+        'Натри сіллю, перцем і олією, збризни соком лимона. Виклади в один шар.',
+        'Запікай 20–25 хвилин.',
+        'Перевір: розсунь рибу виделкою біля хребта. Вона біла, непрозора й легко відходить від кістки — готово.',
+        'Остиглу рибу переклади в контейнер і постав у холодильник. Перед їдою вийми хребет і кістки.'
+      ] },
+    { id: 'buckwheat', n: 'Гречка', c: 'p', t: 30, por: '4 порції', keep: 'У холодильнику 3–4 дні.',
+      ing: [['buckwheat', '1 склянка (200 г)'], ['water', '2 склянки'], ['salt', 'пів чайної ложки'], ['oil', '1 ч. л.', 1]],
+      steps: [
+        'Гречку промий у ситі під холодною водою.',
+        'Висип у каструлю, залий 2 склянками води, посоли.',
+        'Доведи до кипіння на сильному вогні. Потім зроби найменший вогонь і накрий кришкою.',
+        'Вари 15 хвилин. Не мішай і не відкривай кришку.',
+        'Перевір: води на дні немає, крупа м’яка. Вимкни вогонь і залиш під кришкою ще на 10 хвилин.',
+        'Остиглу гречку переклади в контейнер.'
+      ] },
+    { id: 'rice', n: 'Рис', c: 'p', t: 30, por: '4 порції',
+      keep: 'У холодильнику до 3 днів. Розігрівай один раз і до гарячого.',
+      ing: [['rice', '1 склянка (200 г), довгий'], ['water', '2 склянки'], ['salt', 'пів чайної ложки']],
+      steps: [
+        'Рис промий у ситі 3–4 рази, доки вода не стане майже прозорою.',
+        'Висип у каструлю, залий 2 склянками холодної води, посоли.',
+        'Доведи до кипіння, зроби найменший вогонь, накрий кришкою.',
+        'Вари 15 хвилин. Не мішай і не відкривай кришку.',
+        'Вимкни вогонь і залиш під кришкою на 10 хвилин. Готовий рис м’який, води на дні немає.',
+        'Розпуш виделкою. Остуди й постав у холодильник не пізніше ніж за годину: на столі рис довго стояти не повинен.'
+      ] },
+    { id: 'eggs_boiled', n: 'Варені яйця', c: 'p', t: 20, por: '6 штук', keep: 'У шкаралупі в холодильнику до 5 днів.',
+      ing: [['eggs', '6 шт.'], ['water', 'щоб покрила яйця']],
+      steps: [
+        'Поклади яйця в каструлю, залий холодною водою, щоб покрила їх на 2 см.',
+        'Постав на сильний вогонь. Коли закипить, зменш вогонь до середнього й засічи 9 хвилин.',
+        'Злий окріп і залий яйця холодною водою на 5 хвилин: так вони легше чистяться.',
+        'Зберігай у шкаралупі в холодильнику. Чисть перед їдою.'
+      ] },
+    { id: 'lentils', n: 'Тушкована сочевиця', c: 'p', t: 40, por: '4 порції', keep: 'У холодильнику 3–4 дні.',
+      ing: [['lentils', '1 склянка (200 г), зелена'], ['carrot', '1 шт.'], ['onion', '1 шт.'], ['paste', '1 ст. л.'], ['oil', '1 ст. л.'], ['salt', '1 ч. л. без гірки'], ['water', '2,5 склянки']],
+      steps: [
+        'Сочевицю промий у ситі. Цибулю наріж дрібно, моркву натри на тертці.',
+        'У каструлі розігрій олію на середньому вогні. Цибулю й моркву обсмаж 4–5 хвилин, доки не стануть м’якими.',
+        'Додай сочевицю і 2,5 склянки води. Доведи до кипіння.',
+        'Зменш вогонь до малого, накрий кришкою, вари 25 хвилин.',
+        'Додай томатну пасту й сіль, перемішай, вари ще 5 хвилин без кришки.',
+        'Готово, коли сочевиця м’яка й легко розминається ложкою. Якщо тверда, долий трохи води й повари ще 5 хвилин.'
+      ] },
+    { id: 'slaw', n: 'Салат з капусти й моркви', c: 'p', t: 10, por: '4 порції', keep: 'У холодильнику до 2 днів у контейнері з кришкою.',
+      ing: [['cabbage', 'чверть качана (400 г)'], ['carrot', '1 шт.'], ['oil', '2 ст. л.'], ['lemon', 'половина, сік'], ['salt', 'пів чайної ложки']],
+      steps: [
+        'Капусту наріж тонкою соломкою. Моркву натри на великій тертці.',
+        'Склади в миску, посоли й пом’яни руками 1 хвилину, щоб капуста стала м’якшою і пустила сік.',
+        'Додай олію і сік лимона, перемішай.',
+        'Переклади в контейнер із кришкою.'
+      ] },
+    { id: 'potato_baked', n: 'Запечена картопля шматочками', c: 'p', t: 40, por: '4 порції',
+      keep: 'У холодильнику до 3 днів. Розігрівай у духовці або на сковорідці.',
+      ing: [['potato', '800 г (6 середніх)'], ['oil', '2 ст. л.'], ['salt', '1 ч. л. без гірки'], ['bpepper', 'щіпка'], ['garlic', '2 зубчики', 1]],
+      steps: [
+        'Увімкни духовку на 200 °C. Деко застели пергаментом.',
+        'Картоплю добре помий щіткою або почисть. Наріж шматочками завбільшки 2–3 см.',
+        'У мисці перемішай картоплю з олією, сіллю і перцем.',
+        'Виклади на деко в один шар, щоб шматочки не лежали один на одному.',
+        'Запікай 30 хвилин. Через 20 хвилин перемішай лопаткою.',
+        'Готово, коли картопля золотиста й легко проколюється виделкою.'
+      ] },
+    { id: 'cabbage_stewed', n: 'Тушкована капуста', c: 'p', t: 40, por: '4 порції', keep: 'У холодильнику 3–4 дні.',
+      ing: [['cabbage', 'пів качана (750 г)'], ['carrot', '1 шт.'], ['onion', '1 шт.'], ['paste', '1 ст. л.'], ['oil', '2 ст. л.'], ['salt', '1 ч. л. без гірки'], ['water', 'пів склянки']],
+      steps: [
+        'Капусту наріж соломкою, цибулю дрібно, моркву натри на тертці.',
+        'У глибокій сковорідці або каструлі розігрій олію на середньому вогні. Цибулю й моркву обсмаж 4 хвилини.',
+        'Додай капусту і пів склянки води, перемішай. Спершу капусти багато, потім вона осяде.',
+        'Накрий кришкою, зменш вогонь до малого. Туши 25 хвилин, кожні 10 хвилин перемішуй.',
+        'Додай томатну пасту й сіль, перемішай, туши ще 5 хвилин.',
+        'Готово, коли капуста м’яка й не хрумтить.'
+      ] },
+
+    { id: 'beans_tomato', n: 'Квасоля з томатом', c: 'd', t: 15, por: '2 порції', keep: 'У холодильнику до 3 днів.',
+      ing: [['beans', '1 банка (400 г)'], ['onion', '1 шт.'], ['paste', '1 ст. л.'], ['garlic', '1 зубчик'], ['oil', '1 ст. л.'], ['salt', 'щіпка'], ['bpepper', 'щіпка']],
+      steps: [
+        'Відкрий банку, злий рідину, промий квасолю в ситі.',
+        'Цибулю наріж дрібно, часник посічи.',
+        'Розігрій сковорідку з олією на середньому вогні. Цибулю обсмаж 3–4 хвилини до м’якості, додай часник на пів хвилини.',
+        'Додай томатну пасту і 4 столові ложки води, перемішай.',
+        'Висип квасолю, посоли, поперчи. Прогрівай 5–6 хвилин і помішуй. Готово, коли квасоля гаряча, а соус загус.'
+      ] },
+    { id: 'mushrooms_onion', n: 'Печериці з цибулею', c: 'd', t: 15, por: '2 порції', keep: 'У холодильнику до 2 днів.',
+      ing: [['mushrooms', '400 г'], ['onion', '1 шт.'], ['oil', '1 ст. л.'], ['salt', 'пів чайної ложки'], ['bpepper', 'щіпка'], ['greens', 'кілька гілочок', 1]],
+      steps: [
+        'Печериці швидко промий і обсуши. Наріж пластинками завтовшки пів сантиметра. Цибулю наріж півкільцями.',
+        'Добре розігрій сковорідку з олією на сильному вогні.',
+        'Висип печериці. Смаж 7–8 хвилин і помішуй. Спершу вони пустять воду: чекай, доки вона википить і гриби підрум’яняться.',
+        'Додай цибулю, зменш вогонь до середнього, смаж ще 3–4 хвилини до м’якості.',
+        'Посоли й поперчи в кінці.'
+      ] },
+    { id: 'veg_pan', n: 'Свіжі овочі на сковорідці', c: 'd', t: 15, por: '2 порції', keep: 'У холодильнику до 2 днів.',
+      ing: [['zucchini', '1 невеликий'], ['pepper', '1 шт.'], ['carrot', '1 шт.'], ['onion', '1 шт.'], ['garlic', '1 зубчик'], ['oil', '1 ст. л.'], ['salt', 'пів чайної ложки']],
+      steps: [
+        'Моркву наріж тонкими кружальцями, перець і цибулю смужками, кабачок півкружальцями завтовшки 1 см.',
+        'Розігрій сковорідку з олією на сильному вогні.',
+        'Спершу морква: 3 хвилини, помішуй.',
+        'Додай перець і цибулю: ще 3 хвилини.',
+        'Додай кабачок і посічений часник, посоли: ще 4 хвилини.',
+        'Готово, коли овочі м’які, але ще трохи хрумкі й не розварились.'
+      ] },
+    { id: 'rice_tuna', n: 'Рис із консервованим тунцем', c: 'd', t: 10, tn: '10 хв з готовим рисом', por: '2 порції', fish: 1,
+      keep: 'Їж одразу. Розігрітий рис удруге не зберігай.',
+      ing: [['rice', '2 склянки', 0, 'готовий рис'], ['tuna', '1 банка, у власному соку'], ['cucumber', '1 шт.'], ['tomato', '1 шт.'], ['oil', '1 ч. л.'], ['salt', 'щіпка']],
+      steps: [
+        'Якщо готового рису немає, звари його за рецептом «Рис», це 30 хвилин.',
+        'Рис із холодильника розігрій: у мікрохвильовці під кришкою 2 хвилини з ложкою води або на сковорідці 3–4 хвилини. Він має бути гарячий увесь.',
+        'Відкрий тунець, злий рідину, розімни виделкою.',
+        'Огірок і помідор наріж кубиками.',
+        'Змішай рис, тунець і овочі, додай олію і сіль.'
+      ] },
+    { id: 'buckwheat_mushrooms', n: 'Гречка з печерицями', c: 'd', t: 15, tn: '15 хв з готовою гречкою', por: '2 порції', keep: 'У холодильнику до 2 днів.',
+      ing: [['buckwheat', '2 склянки', 0, 'готова гречка'], ['mushrooms', '300 г'], ['onion', '1 шт.'], ['oil', '1 ст. л.'], ['salt', 'щіпка']],
+      steps: [
+        'Якщо готової гречки немає, звари її за рецептом «Гречка», це 30 хвилин.',
+        'Печериці наріж пластинками, цибулю дрібно.',
+        'Розігрій сковорідку з олією на сильному вогні. Печериці смаж 6–7 хвилин, доки вода не википить і вони не підрум’яняться.',
+        'Додай цибулю, смаж ще 3 хвилини на середньому вогні. Посоли.',
+        'Додай гречку, перемішай і прогрівай 2–3 хвилини, доки все не стане гарячим.'
+      ] },
+    { id: 'chicken_pan', n: 'Курка на сковорідці', c: 'd', t: 15, por: '2 порції', meat: 1, keep: 'У холодильнику до 3 днів.',
+      ing: [['chicken', '300 г (1 велике філе)'], ['oil', '1 ст. л.'], ['salt', 'пів чайної ложки'], ['bpepper', 'щіпка']],
+      steps: [
+        'Філе обсуши. Розріж уздовж на пластини завтовшки 1–1,5 см: тонкі шматки просмажуються рівно.',
+        'Посоли й поперчи з обох боків.',
+        'Розігрій сковорідку з олією на середньому вогні.',
+        'Виклади курку й смаж 5 хвилин, не рухай. Переверни й смаж ще 4–5 хвилин.',
+        'Перевір: розріж найтовщий шматок. Усередині біле, сік прозорий — готово. Якщо рожеве, потримай ще 2 хвилини під кришкою.',
+        'Після сирої курки помий із засобом руки, ніж і дошку.'
+      ] },
+    { id: 'bean_salad', n: 'Салат з квасолею й овочами', c: 'd', t: 10, por: '2 порції',
+      keep: 'Їж того ж дня. Залишок у холодильнику до наступного дня.',
+      ing: [['beans', '1 банка (400 г)'], ['cucumber', '1 шт.'], ['tomato', '1 шт.'], ['onion', 'половина'], ['oil', '1 ст. л.'], ['salt', 'щіпка'], ['greens', 'кілька гілочок', 1]],
+      steps: [
+        'Відкрий банку, злий рідину, промий квасолю в ситі.',
+        'Огірок і помідор наріж кубиками завбільшки 1 см, цибулю дуже дрібно.',
+        'Змішай усе в мисці, додай олію і сіль.'
+      ] },
+
+    { id: 'cottage_banana', n: 'Сир з бананом', c: 's', t: 3, por: '1 порція', dairy: 1,
+      keep: 'Їж одразу. Відкритий сир тримай у холодильнику до 2 днів.',
+      ing: [['cottage', '1 пачка (200 г)'], ['banana', '1 шт.'], ['yogurt', '2 ст. л.', 1], ['nuts', 'жменя', 1]],
+      steps: [
+        'Виклади сир у миску. Якщо він сухий, додай йогурт і розімни виделкою.',
+        'Банан наріж кружальцями й додай до сиру.',
+        'Посип горіхами.'
+      ] },
+    { id: 'sandwich_egg', n: 'Бутерброд з яйцем', c: 's', t: 5, tn: '5 хв з вареними яйцями', por: '1 порція',
+      keep: 'Роби перед їдою. Без холодильника тримай не довше ніж 2 години.',
+      ing: [['bread', '2 скибки'], ['eggs', '2 шт.', 0, 'варені яйця'], ['cucumber', 'половина'], ['salt', 'щіпка'], ['greens', 'кілька гілочок', 1]],
+      steps: [
+        'Якщо варених яєць немає, звари їх за рецептом «Варені яйця», це 20 хвилин.',
+        'Яйця почисть і наріж кружальцями. Огірок наріж тонко.',
+        'На хліб поклади огірок, зверху яйце, посоли.'
+      ] },
+    { id: 'sandwich_hummus', n: 'Бутерброд з хумусом', c: 's', t: 3, por: '1 порція',
+      keep: 'Роби перед їдою. Відкритий хумус тримай у холодильнику, термін дивись на упаковці.',
+      ing: [['bread', '2 скибки'], ['hummus', '2 ст. л.'], ['cucumber', 'половина'], ['pepper', 'кілька смужок', 1]],
+      steps: [
+        'Намаж хумус на хліб.',
+        'Огірок наріж кружальцями, перець смужками, поклади зверху.',
+        'Упаковку хумусу закрий і постав у холодильник.'
+      ] },
+    { id: 'yogurt_oats_apple', n: 'Йогурт з вівсянкою і яблуком', c: 's', t: 3, por: '1 порція', dairy: 1, keep: 'Їж одразу.',
+      ing: [['yogurt', '1 стаканчик (200 г)'], ['oats', '2 ст. л.'], ['apple', 'половина'], ['nuts', 'жменя', 1]],
+      steps: [
+        'Виклади йогурт у миску.',
+        'Яблуко помий і наріж кубиками.',
+        'Додай пластівці, яблуко й горіхи, перемішай. Дай постояти 2–3 хвилини, щоб пластівці пом’якшали.'
+      ] },
+    { id: 'apple_nuts', n: 'Яблуко з горіхами', c: 's', t: 2, por: '1 порція', keep: 'Нарізане яблуко з’їж за 2–3 години.',
+      ing: [['apple', '1 шт.'], ['nuts', 'жменя']],
+      steps: [
+        'Яблуко помий і наріж часточками.',
+        'Додай жменю горіхів: стільки, скільки вміщається в долоні.',
+        'Зручно взяти із собою в контейнері.'
+      ] }
+  ];
+  var RBY = {};
+  RECIPES.forEach(function (r) { RBY[r.id] = r; });
+
+  function allowed(r, mode) {
+    if (!mode || !mode.fast) return true;
+    if (r.meat) return false;
+    if (r.fish && !mode.fish) return false;
+    if (r.dairy && !mode.dairy) return false;
+    return true;
+  }
+  function productAllowed(id, mode) {
+    var p = P[id];
+    if (!mode || !mode.fast) return true;
+    return !(p.meat || (p.fish && !mode.fish) || (p.dairy && !mode.dairy));
+  }
+  /* рядки складу для картки: у піст без молочного необов’язкове молочне зникає */
+  function ingredients(r, mode) {
+    return r.ing.filter(function (g) {
+      var ids = [].concat(g[0]);
+      return !(g[2] && ids.every(function (id) { return !productAllowed(id, mode); }));
+    }).map(function (g) {
+      var ids = [].concat(g[0]);
+      return { ids: ids, name: g[3] || ids.map(function (id) { return P[id].n; }).join(' або '), q: g[1], opt: !!g[2] };
+    });
+  }
+  /* що можна приготувати з того, що є вдома */
+  function suggest(pantry, mode) {
+    var have = {}, ready = [], almost = [];
+    (pantry || []).forEach(function (id) { have[id] = 1; });
+    RECIPES.forEach(function (r) {
+      if (!allowed(r, mode)) return;
+      var miss = [];
+      r.ing.forEach(function (g) {
+        if (g[2]) return;
+        var ids = [].concat(g[0]);
+        if (ids.every(function (id) { return P[id].base; })) return;
+        if (!ids.some(function (id) { return have[id]; })) miss.push(g[3] || ids.map(function (id) { return P[id].n; }).join(' або '));
+      });
+      if (!miss.length) ready.push(r);
+      else if (miss.length <= 2) almost.push({ r: r, miss: miss });
+    });
+    almost.sort(function (a, b) { return a.miss.length - b.miss.length; });
+    return { ready: ready, almost: almost };
+  }
+
+  /* ---------- тижневий план ---------- */
+  /* скільки купити на одне готування: грами, мілілітри або штуки. Необов’язкове й базове сюди не входить. */
+  var NEED = {
+    omelette_veg: { eggs: 4, tomato: 1, pepper: 0.5 },
+    eggs_tomato: { eggs: 4, tomato: 2 },
+    oats_overnight: { oats: 100, milk: 250, banana: 1 },
+    oats_stove: { oats: 50, banana: 1 },
+    chicken_baked: { chicken: 800 },
+    fish_baked: { fish: 800 },
+    buckwheat: { buckwheat: 200 },
+    rice: { rice: 200 },
+    eggs_boiled: { eggs: 6 },
+    lentils: { lentils: 200, carrot: 1, onion: 1, paste: 1 },
+    slaw: { cabbage: 400, carrot: 1, lemon: 0.5 },
+    potato_baked: { potato: 800 },
+    cabbage_stewed: { cabbage: 750, carrot: 1, onion: 1, paste: 1 },
+    beans_tomato: { beans: 1, onion: 1, paste: 1, garlic: 1 },
+    mushrooms_onion: { mushrooms: 400, onion: 1 },
+    veg_pan: { zucchini: 1, pepper: 1, carrot: 1, onion: 1, garlic: 1 },
+    rice_tuna: { tuna: 1, cucumber: 1, tomato: 1 },
+    buckwheat_mushrooms: { mushrooms: 300, onion: 1 },
+    chicken_pan: { chicken: 300 },
+    bean_salad: { beans: 1, cucumber: 1, tomato: 1, onion: 0.5 },
+    cottage_banana: { cottage: 200, banana: 1 },
+    sandwich_egg: { bread: 2, cucumber: 0.5 },
+    sandwich_hummus: { bread: 2, hummus: 1, cucumber: 0.5 },
+    yogurt_oats_apple: { yogurt: 200, oats: 20, apple: 0.5 },
+    apple_nuts: { apple: 1, nuts: 30 }
+  };
+  /* страва береться з готової заготовки: вона має бути в холодильнику */
+  var FROM_PREP = { rice_tuna: 'rice', buckwheat_mushrooms: 'buckwheat', sandwich_egg: 'eggs_boiled' };
+  var SIDES = {
+    veg: { t: 'огірок і помідор', need: { cucumber: 1, tomato: 1 } },
+    fresh: { t: 'свіжі овочі', need: { cucumber: 1, tomato: 1 } },
+    bread: { t: 'хліб', need: { bread: 2 } },
+    breadcuc: { t: 'хліб і огірок', need: { bread: 2, cucumber: 0.5 } },
+    breadveg: { t: 'хліб і свіжі овочі', need: { bread: 2, cucumber: 0.5, tomato: 1 } }
+  };
+  /* індекс = день тижня (0 неділя … 6 субота). Кілька варіантів: береться перший, дозволений сьогодні. */
+  var BREAKFAST = [
+    [['oats_stove']],
+    [['eggs_boiled', '~breadcuc']],
+    [['oats_overnight'], ['oats_stove']],
+    [['omelette_veg']],
+    [['cottage_banana'], ['oats_stove']],
+    [['eggs_tomato', '~bread']],
+    [['omelette_veg']]
+  ];
+  var SNACK = [
+    [['apple_nuts']],
+    [['sandwich_egg']],
+    [['yogurt_oats_apple'], ['apple_nuts']],
+    [['sandwich_hummus']],
+    [['apple_nuts']],
+    [['cottage_banana'], ['sandwich_hummus']],
+    [['yogurt_oats_apple'], ['apple_nuts']]
+  ];
+  var LUNCH = { 0: [['eggs_tomato', '~breadveg']], 6: [['bean_salad', '~bread']] };
+  /* вечері: n звичайний тиждень, ff піст з рибою, fn піст без риби */
+  var DINNER = {
+    n: [['chicken_baked', 'buckwheat', 'slaw'], ['chicken_baked', 'buckwheat', '~veg'], ['chicken_baked', 'buckwheat', 'veg_pan'],
+      ['fish_baked', 'rice', 'slaw'], ['fish_baked', 'rice', '~veg'], ['rice_tuna', 'slaw'], ['mushrooms_onion', 'rice', '~fresh']],
+    ff: [['fish_baked', 'buckwheat', 'slaw'], ['fish_baked', 'buckwheat', '~veg'], ['buckwheat_mushrooms', 'slaw'],
+      ['lentils', 'rice', 'slaw'], ['lentils', 'rice', 'veg_pan'], ['rice_tuna', 'slaw'], ['mushrooms_onion', 'rice', '~fresh']],
+    fn: [['lentils', 'buckwheat', 'slaw'], ['lentils', 'buckwheat', '~veg'], ['buckwheat_mushrooms', 'slaw'],
+      ['cabbage_stewed', 'rice', 'eggs_boiled'], ['beans_tomato', 'rice', 'cabbage_stewed'], ['mushrooms_onion', 'rice', '~veg'], ['potato_baked', 'eggs_boiled', '~fresh']]
+  };
+
+  var T_BUCK = 'Гречка: промий, залий водою один до двох, посоли, постав на сильний вогонь. Закипить — найменший вогонь, кришка, 15 хвилин.';
+  var T_RICE = 'Рис: промий до майже прозорої води, залий водою один до двох, посоли, постав на сильний вогонь. Закипить — найменший вогонь, кришка, 15 хвилин.';
+  var T_EGGS = 'Яйця: залий холодною водою, постав на вогонь. Закипить — засічи 9 хвилин.';
+  var T_SLAW = 'Салат: наріж капусту, натри моркву, посоли, пом’яни руками, заправ олією і соком лимона.';
+  var T_FISH0 = 'Увімкни духовку на 200 °C. Рибу промий, зріж плавники, обсуши, натри сіллю, перцем і олією, виклади у форму.';
+  var T_FISH1 = 'Рибу в духовку на 20–25 хвилин. Постав таймер.';
+  var T_FISH2 = 'Перевір рибу: біла, непрозора, легко відходить від кістки — виймай.';
+  var T_LENT0 = 'Сочевиця: цибулю наріж дрібно, моркву натри. У каструлі на середньому вогні обсмаж їх в олії 4–5 хвилин.';
+  var T_LENT1 = 'Додай промиту сочевицю і 2,5 склянки води. Закипить — малий вогонь, кришка, 25 хвилин.';
+  var T_LENT2 = 'У сочевицю додай томатну пасту й сіль, вари ще 5 хвилин без кришки. Вона має легко розминатися ложкою.';
+  var T_PACK = 'Розклади по контейнерах і постав у холодильник.';
+  var T_THAW = 'Напередодні ввечері переклади рибу з морозилки в холодильник.';
+  var PREP = {
+    n: {
+      sun: { uses: ['chicken_baked', 'buckwheat', 'eggs_boiled', 'slaw'],
+        steps: [
+          [0, 'Увімкни духовку на 200 °C. Курку обсуши, натри сіллю, перцем і олією, виклади у форму.'],
+          [8, 'Курку в духовку на 25 хвилин. Постав таймер.'],
+          [10, T_BUCK], [15, T_EGGS], [18, T_SLAW],
+          [29, 'Яйця під холодну воду. Гречку зніми з вогню, хай стоїть під кришкою 10 хвилин.'],
+          [33, 'Перевір курку: розріж найтовщий шматок. Усередині біле, сік прозорий — виймай. Якщо рожеве, ще 5 хвилин.'],
+          [40, 'Після сирої курки помий із засобом дошку, ніж і руки. Поки все остигає, прибери на кухні.'],
+          [55, T_PACK]
+        ],
+        keep: 'Курка до 3 днів, гречка 3–4 дні, яйця в шкаралупі до 5 днів, салат до 2 днів.' },
+      wed: { uses: ['fish_baked', 'rice', 'slaw'], pre: T_THAW,
+        steps: [
+          [0, T_FISH0], [10, T_FISH1], [12, T_RICE], [18, T_SLAW],
+          [31, 'Рис зніми з вогню, хай стоїть під кришкою 10 хвилин.'],
+          [33, T_FISH2],
+          [41, 'Рис розпуш виделкою. Поки все остигає, помий посуд.'],
+          [55, T_PACK + ' Рис не тримай на столі довше години.']
+        ],
+        keep: 'Риба до 2 днів, рис до 3 днів, салат до 2 днів.' }
+    },
+    ff: {
+      sun: { uses: ['fish_baked', 'buckwheat', 'eggs_boiled', 'slaw'], pre: T_THAW,
+        steps: [
+          [0, T_FISH0], [10, T_FISH1], [12, T_BUCK], [17, T_EGGS], [20, T_SLAW],
+          [31, 'Яйця під холодну воду. Гречку зніми з вогню, хай стоїть під кришкою 10 хвилин.'],
+          [33, T_FISH2],
+          [41, 'Поки все остигає, помий посуд.'],
+          [55, T_PACK]
+        ],
+        keep: 'Риба до 2 днів, гречка 3–4 дні, яйця в шкаралупі до 5 днів, салат до 2 днів.' },
+      wed: { uses: ['lentils', 'rice', 'slaw'],
+        steps: [
+          [0, T_LENT0], [8, T_LENT1], [12, T_RICE], [18, T_SLAW],
+          [31, 'Рис зніми з вогню, хай стоїть під кришкою 10 хвилин.'],
+          [36, T_LENT2],
+          [42, 'Вимкни плиту. Рис розпуш виделкою. Поки все остигає, помий посуд.'],
+          [57, T_PACK + ' Рис не тримай на столі довше години.']
+        ],
+        keep: 'Сочевиця 3–4 дні, рис до 3 днів, салат до 2 днів.' }
+    },
+    fn: {
+      sun: { uses: ['lentils', 'buckwheat', 'eggs_boiled', 'slaw'],
+        steps: [
+          [0, T_LENT0], [8, T_LENT1], [12, T_BUCK], [16, T_EGGS], [20, T_SLAW],
+          [31, 'Яйця під холодну воду. Гречку зніми з вогню, хай стоїть під кришкою 10 хвилин.'],
+          [36, T_LENT2],
+          [42, 'Вимкни плиту. Поки все остигає, помий посуд.'],
+          [57, T_PACK]
+        ],
+        keep: 'Сочевиця 3–4 дні, гречка 3–4 дні, яйця в шкаралупі до 5 днів, салат до 2 днів.' },
+      wed: { uses: ['cabbage_stewed', 'rice', 'eggs_boiled'],
+        steps: [
+          [0, 'Капуста: наріж її соломкою, цибулю дрібно, моркву натри. У глибокій сковорідці обсмаж цибулю й моркву в олії 4 хвилини.'],
+          [10, 'Додай капусту і пів склянки води, перемішай. Кришка, малий вогонь, 25 хвилин. Перемішуй кожні 10 хвилин.'],
+          [13, T_RICE], [18, T_EGGS],
+          [32, 'Рис зніми з вогню, хай стоїть під кришкою 10 хвилин. Яйця під холодну воду.'],
+          [35, 'У капусту додай томатну пасту й сіль, туши ще 5 хвилин. Вона має бути м’яка й не хрумтіти.'],
+          [42, 'Вимкни плиту. Рис розпуш виделкою. Поки все остигає, помий посуд.'],
+          [57, T_PACK + ' Рис не тримай на столі довше години.']
+        ],
+        keep: 'Капуста 3–4 дні, рис до 3 днів, яйця в шкаралупі до 5 днів.' }
+    }
+  };
+
+  function pick(alts, mode) {
+    for (var i = 0; i < alts.length; i++) {
+      if (alts[i].every(function (x) { return x.charAt(0) === '~' || allowed(RBY[x], mode); })) return alts[i];
+    }
+    return alts[alts.length - 1];
+  }
+  function slot(list) {
+    return list.map(function (x) { return x.charAt(0) === '~' ? { t: SIDES[x.slice(1)].t, side: x.slice(1) } : { r: x, n: RBY[x].n }; });
+  }
+  /* тиждень ділиться на два блоки: неділя–вівторок їсть заготовки неділі, середа–субота — заготовки середи.
+     Якщо в блоці є хоч один пісний день, увесь блок готується пісним. */
+  function blockStart(n) { var w = dow(n); return w <= 2 ? n - w : n - (w - 3); }
+  function blockLen(bs) { return dow(bs) === 0 ? 3 : 4; }
+  function blockMode(bs, set, ov) {
+    var any = false, len = blockLen(bs), i;
+    for (i = 0; i < len; i++) if (fastInfo(bs + i, set, ov ? ov(bs + i) : null).on) any = true;
+    return modeOf(any, set);
+  }
+  function blockPlan(bs, set, ov) {
+    var mode = blockMode(bs, set, ov), kind = dow(bs) === 0 ? 'sun' : 'wed', p = PREP[mode.key][kind];
+    return { start: bs, kind: kind, mode: mode, uses: p.uses, pre: p.pre || '', steps: p.steps, keep: p.keep };
+  }
+  function dayPlan(n, set, ov) {
+    var mode = blockMode(blockStart(n), set, ov), w = dow(n);
+    return { n: n, w: w, mode: mode, b: slot(pick(BREAKFAST[w], mode)), l: LUNCH[w] ? slot(pick(LUNCH[w], mode)) : null,
+      s: slot(pick(SNACK[w], mode)), d: slot(DINNER[mode.key][w]) };
+  }
+  function planFor(n, set, ov) {
+    var bs = blockStart(n), days = [], i;
+    for (i = 0; i < 7; i++) days.push(dayPlan(n + i, set, ov));
+    return { blocks: [blockPlan(bs, set, ov), blockPlan(bs + blockLen(bs), set, ov)], days: days };
+  }
+
+  /* ---------- список покупок: рахується з плану. У суботу показує вже наступний тиждень. ---------- */
+  function qty(id, x) {
+    var p = P[id], s;
+    if (p.q1) s = p.q1;
+    else if (p.u === 'g') { x = Math.ceil(x / 50) * 50; s = x >= 1000 ? String(x / 1000).replace('.', ',') + ' кг' : x + ' г'; }
+    else if (p.u === 'can') { x = Math.ceil(x); s = x + ' ' + plural(x, 'банка', 'банки', 'банок'); }
+    else if (p.u === 'l') { x = Math.ceil(x / 500) / 2; s = String(x).replace('.', ',') + ' л'; }
+    else if (p.u === 'head') s = x <= 1000 ? '1 невеликий качан, до 1 кг' : '1 великий качан, близько ' + String(Math.ceil(x / 500) / 2).replace('.', ',') + ' кг';
+    else s = Math.ceil(x) + ' шт.';
+    return p.sn ? s + ', ' + p.sn : s;
+  }
+  function shopWeekStart(n) { return dow(n) === 6 ? n + 1 : n - dow(n); }
+  function shopFor(n, set, ov) {
+    var S = shopWeekStart(n), sum = {}, list = [], id;
+    function add(need) { for (var p in need) sum[p] = (sum[p] || 0) + need[p]; }
+    [S, S + 3].forEach(function (bs) {
+      var bp = blockPlan(bs, set, ov), inPrep = {}, len = blockLen(bs), k;
+      bp.uses.forEach(function (r) { inPrep[r] = 1; add(NEED[r]); });
+      for (k = 0; k < len; k++) {
+        var dp = dayPlan(bs + k, set, ov);
+        [dp.b, dp.l || [], dp.s, dp.d].forEach(function (sl) {
+          sl.forEach(function (it) {
+            if (it.side) add(SIDES[it.side].need);
+            else if (!inPrep[it.r]) add(NEED[it.r]);
+          });
+        });
+      }
+    });
+    for (id in P) if (sum[id] !== undefined) list.push({ id: id, name: P[id].n, q: qty(id, sum[id]), g: P[id].g });
+    list.push({ id: 'base', name: 'олія, сіль, перець чорний', q: 'перевір, чи є', g: 4 });
+    return { start: S, list: list };
+  }
+
+  /* ---------- чекліст дня, розклад, підказка ---------- */
+  var ITEM_SHORT = ['сон', 'сніданок', 'обід', 'перекус', 'рух', 'фізпідготовка', 'вечеря', 'вода', 'англійська', 'математика або фізика'];
+  function checklist(n, mode) {
+    var w = dow(n), we = w === 0 || w === 6, tr = w === 1 || w === 5, f = !!(mode && mode.fast), nd = f && !mode.dairy;
+    var protein = f ? ' Білок: ' + (mode.fish ? 'риба, ' : '') + 'яйця, сочевиця або квасоля.' : '';
+    return [
+      { t: 'Сон', d: 'Минулої ночі спав не менше 8 годин.', tm: '8 год' },
+      { t: 'Сніданок удома', d: nd ? 'Яйця або каша, чай без цукру.' : 'Яйця, каша або сир, чай без цукру.', tm: we ? '09:00' : '07:00' },
+      we ? { t: 'Обід удома', d: (f ? 'Пісне основне й салат.' : 'Основне й салат.') + ' Без булки та солодких напоїв.', tm: '13:00' }
+        : { t: 'Шкільний обід', d: (f ? 'Пісне основне або гарнір і салат' : 'Основне й салат') + ', без булки та солодкого компоту.', tm: '12:00' },
+      { t: 'Перекус за планом', d: (nd ? 'Фрукт, горіхи або бутерброд з хумусом.' : 'Йогурт, сир, фрукт або бутерброд.') + (tr ? ' День тренування: з’їж за годину-півтори до нього.' : ''), tm: '15:30' },
+      { t: 'Рух', d: 'Ходьба від 40 хвилин або тренування.', tm: '40 хв' },
+      { t: 'Фізпідготовка', d: '10 хвилин: віджимання, планка, вис на турніку.', tm: '10 хв' },
+      { t: 'Вечеря за тарілкою', d: 'Половина овочі, чверть білок, чверть гарнір.' + protein, tm: '18:30' },
+      { t: 'Вода замість солодкого', d: 'Жодної газованки, соку чи енергетика.', tm: 'день' },
+      { t: 'Англійська', d: '20 хвилин: відео, текст або урок.', tm: '20 хв' },
+      { t: 'Математика або фізика', d: '20 хвилин задач.', tm: '20 хв' }
+    ];
+  }
+  function schedule(mode) {
+    var c = checklist(ymd(2026, 11, 24), mode);   // звичайний будній день
+    return {
+      rows: [
+        ['07:00', 'Сніданок', c[1].d], ['12:00', 'Обід у школі', c[2].d], ['15:30', 'Перекус', c[3].d],
+        ['18:30', 'Вечеря', c[6].d], ['22:00', 'Сон', 'Не менше 8 годин. Телефон відклади за пів години до сну.']
+      ],
+      notes: ['У вихідні сніданок о 09:00, обід удома о 13:00.', 'Понеділок і п’ятниця — тренування: перекус за годину-півтори до нього.']
+    };
+  }
+  function dayHint(n, set, ov) {
+    var w = dow(n), s;
+    if (w === 1 || w === 5) s = 'тренування. Перекус з’їж за годину-півтори до нього.';
+    else if (w === 0) s = 'о 17:00 готування на тиждень, одна година.';
+    else if (w === 3) s = 'о 17:00 готування на другу половину тижня.';
+    else if (w === 6) s = 'об 11:00 перевір список покупок на тиждень.';
+    else if (w === 2) s = 'звичайний день, тримай розклад.';
+    else s = 'заготовки вже в холодильнику, просто збирай тарілку.';
+    s = DOW_FULL[w].charAt(0).toUpperCase() + DOW_FULL[w].slice(1) + ': ' + s;
+    if ((w === 6 || w === 2) && blockPlan(n + 1, set, ov).uses.indexOf('fish_baked') >= 0) s += ' Увечері переклади рибу з морозилки в холодильник.';
+    if (fastInfo(n, set, ov ? ov(n) : null).on) s += ' Сьогодні піст.';
+    return s;
+  }
+
+  /* ---------- спецзавдання і звіт ---------- */
+  var SPECIALS = [
+    'Сходив до сімейного лікаря: зір, серце, тиск',
+    'Перше готування зробив сам',
+    'Чесно поговорив з репетитором англійської',
+    'Подивився відео про FPV англійською без перекладу',
+    'Поговорив з батьками про вступ',
+    'Дізнався норми в приймальній комісії',
+    'Пробіг 1 км без зупинки',
+    'Перше підтягування',
+    'Пробний тест НМТ з математики',
+    'Пробіг 3 км без зупинки'
+  ];
+  function report(days, todayIso, specials, rkMax) {
+    var t = dnum(todayIso), R = replay(days, todayIso), min = minutes(R, specials), idx = Math.max(rankIndex(min), rkMax || 0);
+    var rows = [], fl = 0, n, i;
+    for (n = t - 6; n <= t; n++) {
+      var iso = diso(n), rec = days[iso] || EMPTY, c = bits(rec.m), st = R.status[iso];
+      var s = DOW_SHORT[dow(n)] + ' ' + shortDate(n) + ': ' + c + ' з ' + K.ITEMS;
+      if (st === 'f') { fl++; s += ', виліт зараховано'; }
+      else if (st === 'l') s += ', звільнення';
+      else if (n === t) s += ', день ще триває';
+      else if (R.covered[iso]) s += ', пропуск закрито запасним днем';
+      else if (st === undefined) s += ', записів немає';
+      else s += ', виліт не зараховано';
+      if (c > 0 && c < K.ITEMS) {
+        var miss = [];
+        for (i = 0; i < K.ITEMS; i++) if (!((rec.m >> i) & 1)) miss.push(ITEM_SHORT[i]);
+        s += '. Не зроблено: ' + miss.join(', ');
+      }
+      rows.push(s + '.');
+    }
+    return [
+      'Наліт, звіт за 7 днів: ' + shortDate(t - 6) + '–' + shortDate(t),
+      'У дні 10 пунктів режиму. Виліт зараховано, якщо зроблено 7 і більше.',
+      'Звання: ' + RANKS[idx].n,
+      'Загальний наліт: ' + hm(min),
+      'Серія вильотів: ' + R.streak + '. Запасні дні: ' + R.spare + ' з ' + K.SPARE_MAX + '.',
+      'Зараховано вильотів за 7 днів: ' + fl + '.',
+      ''
+    ].concat(rows).join('\n');
+  }
+
+  /* ---------- код зданого дня для бота: 45 знаків, тільки цифри й малі латинські літери ---------- */
+  /* n1 + дата РРММДД + який день здано (0 сьогодні, 1 вчора) + наліт у хвилинах (4 знаки, основа 36)
+     + серія (2 знаки) + запасні дні + номер звання + сім днів по 4 знаки: маска пунктів (hex) і стан дня.
+     Стан: f виліт зараховано, l звільнення, c пропуск закрито запасним днем, s щось зроблено, e порожньо,
+     p день ще триває, x записів немає. Бот розбирає це в parse_code. */
+  function submitCode(days, todayIso, back, specials, rkMax) {
+    var t = dnum(todayIso), R = replay(days, todayIso), min = minutes(R, specials), idx = Math.max(rankIndex(min), rkMax || 0), n, s;
+    function b36(x, w) { var v = Math.max(0, Math.min(Math.pow(36, w) - 1, x)).toString(36); while (v.length < w) v = '0' + v; return v; }
+    s = 'n1' + todayIso.slice(2).replace(/-/g, '') + (back ? 1 : 0) + b36(min, 4) + b36(R.streak, 2) + R.spare + idx;
+    for (n = t - 6; n <= t; n++) {
+      var iso = diso(n), rec = days[iso] || EMPTY, st = R.status[iso], hex = (rec.m & 1023).toString(16);
+      while (hex.length < 3) hex = '0' + hex;
+      s += hex + (st === 'f' || st === 'l' ? st : st === undefined ? 'x' : n === t ? 'p' : R.covered[iso] ? 'c' : st);
+    }
+    return s;
+  }
+
+  root.NalitCore = {
+    K: K, EMPTY: EMPTY, MON_GEN: MON_GEN, DOW_FULL: DOW_FULL, DOW_SHORT: DOW_SHORT,
+    ymd: ymd, dnum: dnum, diso: diso, parts: parts, dow: dow, weekStart: weekStart, isoOf: isoOf,
+    dayLabel: dayLabel, shortDate: shortDate, plural: plural, hm: hm,
+    parseDay: parseDay, fmtDay: fmtDay, bits: bits, flatten: flatten,
+    replay: replay, minutes: minutes, leaveState: leaveState,
+    RANKS: RANKS, rankIndex: rankIndex, rankProgress: rankProgress,
+    easter: easter, fastPeriods: fastPeriods, calendarFast: calendarFast, nextFast: nextFast, fastInfo: fastInfo, modeOf: modeOf,
+    mergeStores: mergeStores,
+    P: P, PGROUPS: PGROUPS, CATS: CATS, CAT_ORDER: CAT_ORDER, RECIPES: RECIPES, RBY: RBY, NEED: NEED, FROM_PREP: FROM_PREP, SIDES: SIDES, PREP: PREP,
+    allowed: allowed, productAllowed: productAllowed, ingredients: ingredients, suggest: suggest,
+    blockStart: blockStart, blockLen: blockLen, blockMode: blockMode, blockPlan: blockPlan, dayPlan: dayPlan, planFor: planFor,
+    shopWeekStart: shopWeekStart, shopFor: shopFor,
+    ITEM_SHORT: ITEM_SHORT, checklist: checklist, schedule: schedule, dayHint: dayHint,
+    SPECIALS: SPECIALS, report: report, submitCode: submitCode
+  };
+})(typeof window !== 'undefined' ? window : globalThis);
+</script>
+<script id="app-js">
+/* ===== Інтерфейс ===== */
+(function () {
+  'use strict';
+  var C = window.NalitCore;
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+  /* ---------- Telegram ---------- */
+  var tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
+  /* У Telegram платформа відома завжди. initData для цього не годиться: при запуску з кнопки клавіатури він порожній. */
+  var inTg = !!(tg && tg.platform && tg.platform !== 'unknown');
+  /* Запуск із кнопки клавіатури: initData порожній, зате працює sendData (документація Telegram Mini Apps). */
+  var kbMode = inTg && !tg.initData;
+  /* Ім'я бота бот сам дописує до адреси журналу: потрібне для запасного способу здати день. */
+  var botName = (/[?&]bot=([A-Za-z0-9_]{3,40})/.exec(location.search) || [])[1] || '';
+  function ver(v) { try { return inTg && tg.isVersionAtLeast(v); } catch (e) { return false; } }
+  var cloudOK = ver('6.9') && !!tg.CloudStorage;
+  function haptic(kind) {
+    if (!ver('6.1') || !tg.HapticFeedback) return;
+    try {
+      if (kind === 'ok') tg.HapticFeedback.notificationOccurred('success');
+      else if (kind === 'warn') tg.HapticFeedback.notificationOccurred('warning');
+      else if (kind === 'sel') tg.HapticFeedback.selectionChanged();
+      else tg.HapticFeedback.impactOccurred(kind || 'light');
+    } catch (e) {}
+  }
+  function applyTheme() {
+    var q = /[?&]theme=(dark|light)/.exec(location.search);
+    var dark = q ? q[1] === 'dark' : inTg ? tg.colorScheme === 'dark' : !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    var bg = dark ? '#0D1823' : '#E3EAF0', pn = dark ? '#152536' : '#F5F8FB';
+    document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    $('theme-color').setAttribute('content', bg);
+    if (ver('6.1')) { try { tg.setHeaderColor(bg); tg.setBackgroundColor(bg); } catch (e) {} }
+    if (ver('7.10')) { try { tg.setBottomBarColor(pn); } catch (e) {} }
+  }
+
+  /* ---------- сховище: localStorage як кеш, Telegram CloudStorage як основа ---------- */
+  /* ключі: meta і по одному на місяць m_2026-11; значення до 4096 символів */
+  var PFX = 'nalit:', MKEY = /^m_(\d{4}-\d{2})$/;
+  function lsGet(k) { try { return window.localStorage.getItem(PFX + k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(PFX + k, v); } catch (e) {} }
+  function lsDel(k) { try { window.localStorage.removeItem(PFX + k); } catch (e) {} }
+  function lsKeys() {
+    var out = [], i, k;
+    try { for (i = 0; i < window.localStorage.length; i++) { k = window.localStorage.key(i); if (k && k.indexOf(PFX) === 0) out.push(k.slice(PFX.length)); } } catch (e) {}
+    return out;
+  }
+  function parse(s) { if (!s) return null; try { var o = JSON.parse(s); return o && typeof o === 'object' ? o : null; } catch (e) { return null; } }
+
+  var S = { meta: { t: 0 }, months: {} };
+  function loadLocal() {
+    S.meta = parse(lsGet('meta')) || { t: 0 };
+    S.months = {};
+    lsKeys().forEach(function (k) { var m = MKEY.exec(k), o; if (m) { o = parse(lsGet(k)); if (o && o.d) S.months[m[1]] = o; } });
+  }
+  function serialize(key) {
+    if (key === 'meta') return JSON.stringify(S.meta);
+    var m = MKEY.exec(key), mo = m && S.months[m[1]];
+    return mo ? JSON.stringify(mo) : null;
+  }
+  var pending = {}, pushTimer = 0;
+  /* Відправляє в хмару все, що чекає. cb викликається, коли все збережено або минуло півтори секунди. */
+  function flush(cb) {
+    var done = false, keys, left;
+    function fin() { if (!done) { done = true; if (typeof cb === 'function') cb(); } }
+    clearTimeout(pushTimer);
+    if (!cloudOK) return fin();
+    keys = Object.keys(pending); left = keys.length; pending = {};
+    if (!left) return fin();
+    if (typeof cb === 'function') setTimeout(fin, 1500);
+    keys.forEach(function (key) {
+      var v = serialize(key);
+      function back(err) { if (err) pending[key] = 1; if (--left === 0) fin(); }
+      try {
+        if (v === null) tg.CloudStorage.removeItem(key, back);
+        else if (v.length <= 4096) tg.CloudStorage.setItem(key, v, back);
+        else back(null);
+      } catch (e) { back(true); }
+    });
+  }
+  function persist(key) {
+    var v = serialize(key);
+    if (v === null) lsDel(key); else lsSet(key, v);
+    if (cloudOK) { pending[key] = 1; clearTimeout(pushTimer); pushTimer = setTimeout(function () { flush(); }, 600); }
+  }
+  function saveMeta() { S.meta.t = Date.now(); persist('meta'); }
+  function setDay(iso, rec) {
+    var ym = iso.slice(0, 7), dd = String(+iso.slice(8)), mo = S.months[ym] || (S.months[ym] = { t: 0, d: {} }), s = C.fmtDay(rec);
+    if (s) mo.d[dd] = s; else delete mo.d[dd];
+    mo.t = Date.now();
+    persist('m_' + ym);
+  }
+  /* при старті й поверненні в апку: беремо з хмари те, що новіше, і відправляємо те, що новіше в нас */
+  function pull(done) {
+    var over = false;
+    function fin(changed) { if (over) { if (changed) render(); return; } over = true; if (done) done(changed); }
+    if (!cloudOK) return fin(false);
+    setTimeout(function () { fin(false); }, 2500);
+    try {
+      tg.CloudStorage.getKeys(function (err, keys) {
+        if (err || !keys) return fin(false);
+        var want = keys.filter(function (k) { return k === 'meta' || MKEY.test(k); });
+        function go(vals) {
+          var cloud = { meta: parse(vals.meta), months: {} }, r, k;
+          want.forEach(function (key) { var m = MKEY.exec(key), o; if (m) { o = parse(vals[key]); if (o && o.d) cloud.months[m[1]] = o; } });
+          r = C.mergeStores({ meta: S.meta, months: S.months }, cloud);
+          for (k in S.months) if (!r.months[k]) lsDel('m_' + k);
+          S.meta = r.meta || { t: 0 };
+          S.months = r.months;
+          lsSet('meta', JSON.stringify(S.meta));
+          for (k in S.months) lsSet('m_' + k, JSON.stringify(S.months[k]));
+          r.push.forEach(function (key) { pending[key] = 1; });
+          if (r.del.length) { try { tg.CloudStorage.removeItems(r.del, function () {}); } catch (e) {} }
+          flush();
+          fin(r.changed);
+        }
+        if (!want.length) return go({});
+        tg.CloudStorage.getItems(want, function (err2, vals) { if (err2 || !vals) return fin(false); go(vals); });
+      });
+    } catch (e) { fin(false); }
+  }
+  function wipeAll() {
+    var now = Date.now(), keys = Object.keys(S.months).map(function (k) { return 'm_' + k; }), keep = S.meta;
+    lsKeys().forEach(function (k) { if (MKEY.test(k)) lsDel(k); });
+    S.months = {};
+    S.meta = { t: now, w: now, fd: keep.fd, ff: keep.ff, fw: keep.fw, pn: keep.pn, sh: keep.sh };
+    lsSet('meta', JSON.stringify(S.meta));
+    if (cloudOK) {
+      try { if (keys.length) tg.CloudStorage.removeItems(keys, function () {}); } catch (e) {}
+      pending = { meta: 1 };
+      flush();
+    }
+  }
+
+  /* ---------- стан екрана ---------- */
+  var ui = { tab: 'today', day: 0, food: 'plan', recipe: null, opener: null, wipe: 0, fastOpen: false, report: '' };
+  var busy = false, V = {}, seq = 0;
+  function metaArr(k) { return Array.isArray(S.meta[k]) ? S.meta[k] : []; }
+  function toggleIn(k, id) {
+    var a = metaArr(k).slice(), i = a.indexOf(id);
+    if (i >= 0) a.splice(i, 1); else a.push(id);
+    S.meta[k] = a; saveMeta();
+    return i < 0;
+  }
+  function dayRec(iso) { var r = V.days[iso]; return r ? { m: r.m, L: r.L, F: r.F } : { m: 0, L: false, F: null }; }
+  function calc() {
+    var t = C.isoOf(new Date()), tn = C.dnum(t), days = C.flatten(S.months), R = C.replay(days, t);
+    var min = C.minutes(R, metaArr('sp').length);
+    V = { t: t, tn: tn, days: days, R: R, min: min, idx: Math.max(C.rankIndex(min), S.meta.rk || 0),
+      set: { d: S.meta.fd !== 0, f: S.meta.ff !== 0, w: S.meta.fw === 1 } };
+    V.ov = function (n) { var r = days[C.diso(n)]; return r ? r.F : null; };
+    V.fast = C.fastInfo(tn, V.set, V.ov(tn));
+    V.mode = C.modeOf(V.fast.on, V.set);
+  }
+  function setHtml(el, html) {
+    var a = document.activeElement, key = a && el.contains(a) ? a.getAttribute('data-f') : null, b;
+    el.innerHTML = html;
+    if (key) { b = el.querySelector('[data-f="' + key + '"]'); if (b) { try { b.focus({ preventScroll: true }); } catch (e) { b.focus(); } } }
+  }
+
+  /* ---------- сповіщення ---------- */
+  var toastQ = [], toastOn = false;
+  function nextToast() {
+    var el = $('toast'), msg = toastQ.shift();
+    if (!msg) { toastOn = false; return; }
+    toastOn = true; el.textContent = msg; el.classList.add('show');
+    setTimeout(function () { el.classList.remove('show'); setTimeout(nextToast, 280); }, 2400);
+  }
+  function toast(msg) { toastQ.push(msg); if (!toastOn) nextToast(); }
+
+  /* ---------- висотомір ---------- */
+  function buildAltimeter() {
+    function pt(r, deg) { var q = deg * Math.PI / 180; return (120 + r * Math.sin(q)).toFixed(1) + ',' + (120 - r * Math.cos(q)).toFixed(1); }
+    var s = '<svg viewBox="0 0 240 240" role="img" aria-labelledby="alt-t"><title id="alt-t">Висотомір</title>', i, a, b;
+    s += '<circle class="a-bez" cx="120" cy="120" r="118"/><circle class="a-face" cx="120" cy="120" r="106"/>';
+    for (i = 0; i < 50; i++) {
+      a = pt(104, i * 7.2).split(','); b = pt(i % 5 ? 97 : 91, i * 7.2).split(',');
+      s += '<line class="a-tk' + (i % 5 ? '' : ' mj') + '" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"/>';
+    }
+    s += '<polygon class="a-bug" points="' + pt(105, 252) + ' ' + pt(117.5, 247) + ' ' + pt(117.5, 257) + '"/>';
+    s += '<g class="a-needle" id="alt-n"><path d="M116,137 L120,26 L124,137 Z"/></g><circle class="a-hub" cx="120" cy="120" r="7.5"/>';
+    /* цифри поверх стрілки, з обвідкою кольору циферблата: стрілка їх не закриває */
+    for (i = 0; i < 10; i++) { a = pt(73, i * 36).split(','); s += '<text class="a-dg" x="' + a[0] + '" y="' + a[1] + '" dy="11">' + i + '</text>'; }
+    s += '<rect class="a-win" id="alt-w" x="84" y="141" width="72" height="27" rx="3"/><text class="a-wv" id="alt-v" x="120" y="163.5">0 м</text></svg>';
+    s += '<span class="vh" id="alt-sr"></span>';
+    $('alt').innerHTML = s;
+  }
+  function setAlt(c) {
+    var alt = String(c * 1000).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+    $('alt-n').style.transform = 'rotate(' + c * 36 + 'deg)';
+    $('alt-v').textContent = alt + ' м';
+    $('alt-w').setAttribute('class', 'a-win' + (c >= C.K.NEED ? ' ok' : ''));
+    $('alt-sr').textContent = 'Висота ' + c * 1000 + ' метрів, зроблено ' + c + ' з 10.';
+  }
+  function hmHtml(min) { var h = Math.floor(min / 60), m = min % 60; return (h ? h + '<small>год</small>' : '') + m + '<small>хв</small>'; }
+
+  /* ---------- вкладка «Сьогодні» ---------- */
+  function renderToday() {
+    var n = V.tn + ui.day, iso = C.diso(n), rec = V.days[iso] || C.EMPTY, c = C.bits(rec.m), st = V.R.status[iso];
+    var mode = C.modeOf(C.fastInfo(n, V.set, V.ov(n)).on, V.set), pr = C.rankProgress(V.min, V.idx), h = '', left = C.K.NEED - c;
+    $('t-date').textContent = cap(C.DOW_FULL[C.dow(n)]) + ', ' + C.dayLabel(n);
+    $('d-y').setAttribute('aria-pressed', ui.day === -1 ? 'true' : 'false');
+    $('d-t').setAttribute('aria-pressed', ui.day === 0 ? 'true' : 'false');
+    setAlt(c);
+    $('s-total').innerHTML = hmHtml(V.min);
+    $('s-streak').innerHTML = V.R.streak + '<small>підряд</small>';
+    $('s-spare').innerHTML = V.R.spare + '<small>з ' + C.K.SPARE_MAX + '</small>';
+    $('r-name').textContent = C.RANKS[V.idx].n;
+    $('r-next').textContent = pr.next ? 'до звання «' + pr.next.n + '» ще ' + C.hm(pr.left) : 'найвище звання';
+    $('r-fill').style.width = Math.round(pr.frac * 100) + '%';
+    $('r-bar').setAttribute('aria-valuenow', String(Math.round(pr.frac * 100)));
+    $('t-hint').textContent = C.dayHint(n, V.set, V.ov);
+    $('t-status').textContent = c + ' з ' + C.K.ITEMS + '. ' + (c >= C.K.NEED ? 'Виліт зараховано' : st === 'l' ? 'Звільнення' : 'До вильоту ще ' + left + ' ' + C.plural(left, 'пункт', 'пункти', 'пунктів'));
+    C.checklist(n, mode).forEach(function (it, i) {
+      h += '<button type="button" class="item" role="checkbox" aria-checked="' + ((rec.m >> i) & 1 ? 'true' : 'false') + '" data-act="tick" data-v="' + i + '" data-f="tick-' + i + '">'
+        + '<span class="box" aria-hidden="true"></span><span><span class="t">' + esc(it.t) + '</span><span class="d">' + esc(it.d) + '</span></span><span class="tm">' + esc(it.tm) + '</span></button>';
+    });
+    setHtml($('t-list'), h);
+    $('t-submit').textContent = ui.day ? 'Здати вчорашній день' : 'Здати день';
+    $('t-submit').disabled = !inTg;
+    $('t-submit-note').textContent = !inTg ? 'Здати день можна в Telegram, коли журнал відкрито з бота.'
+      : kbMode ? 'Бот отримає підсумок дня, журнал закриється.'
+      : botName ? 'Відкриється чат із ботом. Натисни там кнопку старту внизу, і бот отримає підсумок.'
+      : 'Щоб здати день, відкрий журнал кнопкою «Журнал» під полем вводу в чаті з ботом.';
+    var ls = C.leaveState(V.days, iso, V.t), btn = $('t-leave'), note = $('t-leave-note'), when = ui.day ? 'вчора' : 'сьогодні';
+    btn.disabled = !ls.can;
+    btn.textContent = ls.on ? 'Скасувати звільнення' : 'Взяти звільнення на ' + when;
+    note.textContent = ls.on ? 'Звільнення взято. Цей день серію не рве і не продовжує.'
+      : ls.why === 'flight' ? 'Виліт уже зараховано, звільнення не потрібне.'
+      : ls.why === 'used' ? 'Звільнення на цьому тижні вже взято: ' + C.DOW_FULL[C.dow(C.dnum(ls.holder))] + ', ' + C.dayLabel(C.dnum(ls.holder)) + '.'
+      : 'Раз на тиждень, з понеділка по неділю. Серію не рве і не продовжує.';
+  }
+
+  /* ---------- вкладка «Їжа» ---------- */
+  function chips(list) {
+    return list.map(function (it) {
+      return it.r ? '<button type="button" class="chip" data-act="rec" data-v="' + it.r + '" data-f="c' + (seq++) + '">' + esc(it.n) + '</button>'
+        : '<span class="chip">' + esc(it.t) + '</span>';
+    }).join('');
+  }
+  function useChips(b) { return chips(b.uses.map(function (id) { return { r: id, n: C.RBY[id].n }; })); }
+  function sw(key, label, on) {
+    return '<button type="button" class="sw" role="switch" aria-checked="' + (on ? 'true' : 'false') + '" data-act="set" data-v="' + key + '" data-f="set-' + key + '"><span>' + label + '</span><i aria-hidden="true"></i></button>';
+  }
+  function segBtn(v, label) {
+    return '<button type="button" data-act="food" data-v="' + v + '" data-f="food-' + v + '" aria-pressed="' + (ui.food === v ? 'true' : 'false') + '">' + label + '</button>';
+  }
+  function recRow(r, extra) {
+    return '<button type="button" class="row" data-act="rec" data-v="' + r.id + '" data-f="row-' + r.id + '"><span><span class="t">' + esc(r.n) + '</span><span class="d">'
+      + esc(typeof extra === 'string' ? extra : r.por) + '</span></span><span class="tm">' + r.t + ' хв</span></button>';
+  }
+  function mealRows(dp) {
+    return '<div class="meal"><b>Сніданок</b><div>' + chips(dp.b) + '</div></div>'
+      + '<div class="meal"><b>Обід</b><div>' + (dp.l ? chips(dp.l) : '<span class="chip">у школі</span>') + '</div></div>'
+      + '<div class="meal"><b>Перекус</b><div>' + chips(dp.s) + '</div></div>'
+      + '<div class="meal"><b>Вечеря</b><div>' + chips(dp.d) + '</div></div>';
+  }
+  function blockTitle(b) {
+    var when = b.start === V.tn ? 'сьогодні о 17:00' : b.start < V.tn ? C.dayLabel(b.start) + ', уже було' : C.dayLabel(b.start) + ', о 17:00';
+    return (b.kind === 'sun' ? 'Неділя' : 'Середа') + ': ' + when;
+  }
+  function planHtml() {
+    var pl = C.planFor(V.tn, V.set, V.ov), h;
+    h = '<div class="panel"><h2>Сьогодні</h2>' + mealRows(pl.days[0]) + '</div>';
+    h += '<div class="panel"><h2>Зробити наперед</h2>';
+    pl.blocks.forEach(function (b) {
+      h += '<h3>' + blockTitle(b) + (b.mode.fast ? ' <span class="flag">пісне</span>' : '') + '</h3><div>' + useChips(b) + '</div>';
+    });
+    h += '<p class="note">Заготовки стоять у холодильнику 3–4 дні, риба й салат 2 дні. Кроки по хвилинах дивись у вкладці «Схема».</p></div>';
+    h += '<div class="panel"><h2>Далі на тиждень</h2>';
+    pl.days.slice(1).forEach(function (dp) {
+      h += '<p class="dayname">' + cap(C.DOW_FULL[dp.w]) + ', ' + C.dayLabel(dp.n) + '</p>' + mealRows(dp);
+    });
+    return h + '</div>';
+  }
+  function homeHtml() {
+    var pn = metaArr('pn'), have = {}, sg = C.suggest(pn, V.mode), h, g;
+    pn.forEach(function (id) { have[id] = 1; });
+    h = '<div class="panel"><h2>Що є вдома</h2><p class="note" style="margin:0 0 6px">Відміть продукти. Олія, сіль і перець вважаються завжди.</p>';
+    for (g = 0; g < C.PGROUPS.length; g++) {
+      h += '<h3>' + C.PGROUPS[g] + '</h3><div>' + Object.keys(C.P).filter(function (id) { return C.P[id].g === g && C.productAllowed(id, V.mode); }).map(function (id) {
+        return '<button type="button" class="tog" aria-pressed="' + (have[id] ? 'true' : 'false') + '" data-act="pan" data-v="' + id + '" data-f="pan-' + id + '">' + esc(C.P[id].n) + '</button>';
+      }).join('') + '</div>';
+    }
+    h += '<button type="button" class="btn small" data-act="pan-clear" data-f="pan-clear">Зняти всі</button></div>';
+    h += '<div class="panel"><h2>Можна приготувати зараз</h2>';
+    if (!pn.length) h += '<p class="note" style="margin:0">Спершу відміть, що є вдома.</p>';
+    else if (!sg.ready.length) h += '<p class="note" style="margin:0">Поки що на жодну страву всього не вистачає.</p>';
+    else h += sg.ready.map(function (r) { return recRow(r); }).join('');
+    h += '</div>';
+    if (pn.length && sg.almost.length) {
+      h += '<div class="panel"><h2>Бракує одного-двох продуктів</h2>' + sg.almost.map(function (x) { return recRow(x.r, 'бракує: ' + x.miss.join(', ')); }).join('') + '</div>';
+    }
+    return h;
+  }
+  function recipesHtml() {
+    var h = '';
+    C.CAT_ORDER.forEach(function (c) {
+      var list = C.RECIPES.filter(function (r) { return r.c === c && C.allowed(r, V.mode); });
+      if (list.length) h += '<div class="panel"><h2>' + C.CATS[c] + '</h2>' + list.map(function (r) { return recRow(r); }).join('') + '</div>';
+    });
+    if (V.mode.fast) h += '<p class="note">Сьогодні піст, тому показано тільки пісні страви.</p>';
+    return h;
+  }
+  function renderFood() {
+    seq = 0;
+    var h = '<header class="top"><h1>Їжа</h1></header>';
+    h += '<div class="panel fast' + (V.fast.on ? ' on' : '') + '"><p>' + esc(V.fast.line) + '</p>'
+      + '<button type="button" class="btn small" data-act="fast" data-f="fast">' + (V.fast.on ? 'Вимкнути піст на сьогодні' : 'Увімкнути піст на сьогодні') + '</button>'
+      + '<details id="fast-set"' + (ui.fastOpen ? ' open' : '') + '><summary>Налаштування посту</summary>'
+      + sw('fd', 'У піст молочне можна', V.set.d) + sw('ff', 'У піст рибу можна', V.set.f) + sw('fw', 'Середа і п’ятниця теж пісні', V.set.w)
+      + '</details></div>';
+    h += '<div class="seg wide" role="group" aria-label="Частина">' + segBtn('plan', 'Що готувати') + segBtn('home', 'Що є вдома') + segBtn('rec', 'Як готувати') + '</div>';
+    h += ui.food === 'plan' ? planHtml() : ui.food === 'home' ? homeHtml() : recipesHtml();
+    setHtml($('v-food'), h);
+    var d = $('fast-set');
+    if (d) d.addEventListener('toggle', function () { ui.fastOpen = d.open; });
+  }
+
+  /* ---------- картка страви ---------- */
+  function openRecipe(id, opener) {
+    var r = C.RBY[id], sheet = $('sheet'), por, h;
+    if (!r) return;
+    ui.recipe = id; ui.opener = opener || null;
+    por = /^(\d+)\s+(.*)$/.exec(r.por) || [0, '', r.por];
+    h = '<div class="sheet-in"><button type="button" class="back" data-act="rec-close" id="rec-back">‹ Назад</button>';
+    h += '<h1>' + esc(r.n) + '</h1><p class="sub">' + esc(C.CATS[r.c]) + '</p>';
+    h += '<div class="kv"><span><b>' + r.t + '</b>хв</span><span><b>' + esc(por[1]) + '</b>' + esc(por[2]) + '</span></div>';
+    if (r.tn) h += '<p class="note">Час: ' + esc(r.tn) + '.</p>';
+    h += '<div class="panel" style="margin-top:12px"><h2>Продукти</h2><ul class="ing">' + C.ingredients(r, V.mode).map(function (g) {
+      return '<li><span>' + esc(cap(g.name)) + (g.opt ? ' <span class="sub">(за бажанням)</span>' : '') + '</span><span>' + esc(g.q) + '</span></li>';
+    }).join('') + '</ul></div>';
+    h += '<div class="panel"><h2>Кроки</h2><ol class="steps">' + r.steps.map(function (s, i) {
+      return '<li><span class="n" aria-hidden="true">' + (i + 1) + '</span><span>' + esc(s) + '</span></li>';
+    }).join('') + '</ol></div>';
+    h += '<div class="panel"><h2>Зберігання</h2><p>' + esc(r.keep) + '</p></div></div>';
+    sheet.innerHTML = h;
+    sheet.hidden = false;
+    sheet.scrollTop = 0;
+    document.body.classList.add('locked');
+    try { $('rec-back').focus({ preventScroll: true }); } catch (e) {}
+    if (inTg && tg.BackButton) { try { tg.BackButton.show(); } catch (e) {} }
+  }
+  function closeRecipe() {
+    var sheet = $('sheet'), b;
+    if (sheet.hidden) return;
+    sheet.hidden = true; sheet.innerHTML = '';
+    document.body.classList.remove('locked');
+    ui.recipe = null;
+    if (inTg && tg.BackButton) { try { tg.BackButton.hide(); } catch (e) {} }
+    if (ui.opener) { b = document.querySelector('[data-f="' + ui.opener + '"]'); if (b) { try { b.focus({ preventScroll: true }); } catch (e) {} } }
+  }
+
+  /* ---------- вкладка «Схема» ---------- */
+  function renderScheme() {
+    seq = 0;
+    var sc = C.schedule(V.mode), pl = C.planFor(V.tn, V.set, V.ov), sh = C.shopFor(V.tn, V.set, V.ov), done = {}, g = -1, h;
+    metaArr('sh').forEach(function (id) { done[id] = 1; });
+    h = '<header class="top"><h1>Схема</h1></header>';
+    h += '<div class="panel"><h2>Розклад дня</h2><ul class="tl">' + sc.rows.map(function (r) {
+      return '<li><span class="m">' + r[0] + '</span><span><b>' + r[1] + '</b><br>' + esc(r[2]) + '</span></li>';
+    }).join('') + '</ul>' + sc.notes.map(function (x) { return '<p class="note">' + esc(x) + '</p>'; }).join('') + '</div>';
+    pl.blocks.forEach(function (b) {
+      h += '<div class="panel"><h2>Готування. ' + blockTitle(b) + '</h2>'
+        + '<p class="note" style="margin:0 0 6px">Одна година. ' + (b.mode.fast ? '<span class="flag">пісне</span>' : '') + '</p><div>' + useChips(b) + '</div>'
+        + (b.pre ? '<p class="note">' + esc(b.pre) + '</p>' : '')
+        + '<ol class="tl" style="margin-top:8px">' + b.steps.map(function (s) { return '<li><span class="m">' + s[0] + ' хв</span><span>' + esc(s[1]) + '</span></li>'; }).join('') + '</ol>'
+        + '<p class="note">Скільки стоїть у холодильнику: ' + esc(b.keep.charAt(0).toLowerCase() + b.keep.slice(1)) + '</p></div>';
+    });
+    h += '<div class="panel"><h2>Список покупок</h2><p class="note" style="margin:0 0 4px">На тиждень з ' + C.dayLabel(sh.start) + '. Рахується з плану. Заготовки стоять у холодильнику 3–4 дні, тому готуємо двічі.</p>';
+    sh.list.forEach(function (it) {
+      if (it.g !== g) { g = it.g; h += '<h3>' + C.PGROUPS[g] + '</h3>'; }
+      h += '<button type="button" class="item slim" role="checkbox" aria-checked="' + (done[it.id] ? 'true' : 'false') + '" data-act="shop" data-v="' + it.id + '" data-f="shop-' + it.id + '">'
+        + '<span class="box" aria-hidden="true"></span><span class="t">' + esc(cap(it.name)) + '</span><span class="q">' + esc(it.q) + '</span></button>';
+    });
+    h += '<button type="button" class="btn small" data-act="shop-clear" data-f="shop-clear">Зняти всі</button></div>';
+    h += '<div class="panel"><h2>Правила</h2><ul class="dots">'
+      + '<li>Солодкі напої, чипси й фастфуд тільки раз на тиждень.</li>'
+      + '<li>Між прийомами їжі п’ємо воду.</li>'
+      + '<li>Порції звичайні, як у всіх удома.</li>'
+      + '<li>Голодувати не можна. Пропущений сніданок балів не дає.</li></ul></div>';
+    setHtml($('v-scheme'), h);
+  }
+
+  /* ---------- вкладка «Шлях» ---------- */
+  function renderPath() {
+    var h = '<header class="top"><div><h1>Шлях</h1><p class="sub">Мета: льотний факультет ХНУПС імені Івана Кожедуба, Харків</p></div></header>';
+    var sp = metaArr('sp'), ws = C.weekStart(V.tn) - 21, fl = 0, i, n;
+    h += '<div class="panel"><h2>Звання</h2><ol class="ladder">';
+    for (i = C.RANKS.length - 1; i >= 0; i--) {
+      h += '<li class="' + (i < V.idx ? 'done' : i === V.idx ? 'cur' : '') + '"><span class="h">' + C.RANKS[i].h + ' год</span><span class="nm">' + esc(C.RANKS[i].n) + '</span>'
+        + (i === V.idx ? '<span class="flag">ти тут</span>' : i < V.idx ? '<span class="sub">є</span>' : '<span></span>') + '</li>';
+    }
+    h += '</ol><p class="note">Твій наліт: ' + C.hm(V.min) + '.</p></div>';
+    h += '<div class="panel"><h2>Спецзавдання</h2><p class="note" style="margin:0 0 8px">Разові. Кожне дає 30 хвилин нальоту.</p>';
+    C.SPECIALS.forEach(function (t, k) {
+      h += '<button type="button" class="item slim" role="checkbox" aria-checked="' + (sp.indexOf(k) >= 0 ? 'true' : 'false') + '" data-act="sp" data-v="' + k + '" data-f="sp-' + k + '">'
+        + '<span class="box" aria-hidden="true"></span><span>' + esc(t) + '</span><span class="tm">+30</span></button>';
+    });
+    h += '</div><div class="panel"><h2>Останні 4 тижні</h2><div class="grid">';
+    ['пн', 'вт', 'ср', 'чт', 'пт', 'сб', 'нд'].forEach(function (d) { h += '<span class="hd">' + d + '</span>'; });
+    for (n = ws; n < ws + 28; n++) {
+      var iso = C.diso(n), st = V.R.status[iso], cls = n > V.tn ? 'fut' : st === 'f' ? 'f' : st === 'l' ? 'l' : st === 's' ? 's' : '';
+      if (st === 'f') fl++;
+      h += '<span class="cell ' + cls + (V.R.covered[iso] ? ' cov' : '') + (n === V.tn ? ' now' : '') + '">' + C.parts(n).d + '</span>';
+    }
+    h += '</div><div class="legend"><span><i class="cell f"></i>виліт зараховано</span><span><i class="cell s"></i>щось зроблено</span><span><i class="cell l"></i>звільнення</span>'
+      + '<span><i class="cell"></i>порожньо</span><span><i class="cell cov"></i>закрито запасним днем</span><span><i class="cell now"></i>сьогодні</span></div>'
+      + '<p class="note">Зараховано вильотів за 4 тижні: ' + fl + '. Найдовша серія: ' + V.R.best + '.</p></div>';
+    h += '<div class="panel"><h2>Що треба для вступу</h2><ul class="dots">'
+      + '<li>Льотна медкомісія: зір, серце, тиск. Перевірся заздалегідь.</li>'
+      + '<li>НМТ: українська мова, математика, історія України, четвертим англійська або фізика.</li>'
+      + '<li>Фізпідготовка і психологічний відбір.</li>'
+      + '<li>Документи подаються через ТЦК. До 18 років потрібна згода батьків.</li></ul>'
+      + '<p class="note">Точні норми й дати щороку уточнюй у приймальній комісії університету в Харкові.</p></div>';
+    h += '<div class="panel"><h2>Як рахується гра</h2><ul class="dots">'
+      + '<li>Один пункт чекліста це 1000 м висоти і 6 хвилин нальоту.</li>'
+      + '<li>Сім і більше пунктів за день — виліт зараховано.</li>'
+      + '<li>Зараховані вильоти підряд складаються в серію.</li>'
+      + '<li>За кожні 7 зарахованих вильотів дається запасний день, не більше двох. Він сам закриває пропущений день, і серія не рветься.</li>'
+      + '<li>Звільнення можна взяти раз на тиждень, з понеділка по неділю. Такий день серію не рве і не продовжує.</li>'
+      + '<li>Спецзавдання дає 30 хвилин нальоту, один раз.</li>'
+      + '<li>Наліт і звання не згорають: пропущені дні нічого не віднімають.</li>'
+      + '<li>Дописати можна тільки вчорашній день.</li></ul></div>';
+    h += '<div class="panel"><h2>Звіт</h2><p class="note" style="margin:0">Текст за 7 днів: звання, наліт, серія і кожен день.</p>'
+      + '<button type="button" class="btn pri" data-act="copy" data-f="copy">Скопіювати звіт</button>'
+      + (ui.report ? '<textarea class="report" readonly aria-label="Звіт за 7 днів">' + esc(ui.report) + '</textarea>' : '') + '</div>';
+    h += '<div class="panel"><h2>Скидання</h2><p class="note" style="margin:0">Стирає дні, наліт, звання і спецзавдання на всіх пристроях. Повернути не можна.</p>'
+      + '<button type="button" class="btn danger" data-act="wipe" data-f="wipe">' + (ui.wipe ? 'Натисни ще раз, щоб стерти все' : 'Стерти весь прогрес') + '</button></div>';
+    setHtml($('v-path'), h);
+  }
+
+  /* ---------- загальне ---------- */
+  var TABS = ['today', 'food', 'scheme', 'path'];
+  function render() {
+    calc();
+    TABS.forEach(function (k) {
+      $('v-' + k).hidden = ui.tab !== k;
+      if (ui.tab === k) $('tab-' + k).setAttribute('aria-current', 'page'); else $('tab-' + k).removeAttribute('aria-current');
+    });
+    if (ui.tab === 'today') renderToday(); else if (ui.tab === 'food') renderFood(); else if (ui.tab === 'scheme') renderScheme(); else renderPath();
+    $('sync').hidden = !busy;
+  }
+  function checkRank(silent) {
+    var idx = C.rankIndex(V.min);
+    if (idx <= (S.meta.rk || 0)) return;
+    S.meta.rk = idx; saveMeta();
+    if (!silent) { toast('Нове звання: ' + C.RANKS[idx].n); haptic('ok'); }
+    render();
+  }
+  function legacyCopy(txt) {
+    var ta = document.createElement('textarea'), ok = false;
+    ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.appendChild(ta); ta.select();
+    try { ta.setSelectionRange(0, txt.length); ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(txt) {
+    function done(ok) { toast(ok ? 'Звіт скопійовано' : 'Не вдалося скопіювати. Виділи текст нижче'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(function () { done(true); }, function () { done(legacyCopy(txt)); });
+    else done(legacyCopy(txt));
+  }
+
+  var MUT = { tick: 1, leave: 1, fast: 1, set: 1, pan: 1, 'pan-clear': 1, shop: 1, 'shop-clear': 1, sp: 1, wipe: 1, submit: 1 };
+  /* Здати день боту. З кнопки клавіатури — sendData: бот одразу отримує код, журнал закривається.
+     З кнопки меню sendData не працює, тому запасний шлях: посилання t.me/<бот>?start=<код>, у чаті треба натиснути старт. */
+  function submitDay() {
+    var code = C.submitCode(V.days, V.t, ui.day ? 1 : 0, metaArr('sp').length, S.meta.rk || 0);
+    if (kbMode) {
+      haptic('ok'); toast('Здаю день');
+      flush(function () {
+        try { tg.sendData(code); } catch (e) { toast('Не вдалося надіслати. Спробуй ще раз'); }
+      });
+    } else if (inTg && botName) {
+      haptic('ok');
+      flush(function () {
+        try {
+          tg.openTelegramLink('https://t.me/' + botName + '?start=' + code);
+          setTimeout(function () { try { tg.close(); } catch (e) {} }, 400);
+        } catch (e) { toast('Не вдалося відкрити чат із ботом'); }
+      });
+    } else {
+      toast('Відкрий журнал кнопкою «Журнал» під полем вводу в чаті з ботом');
+    }
+  }
+  var wipeTimer = 0;
+  document.addEventListener('click', function (e) {
+    var el = e.target && e.target.closest ? e.target.closest('[data-act]') : null;
+    if (!el || el.disabled) return;
+    var act = el.getAttribute('data-act'), v = el.getAttribute('data-v'), iso, rec, before, after, added;
+    if (busy && MUT[act]) { toast('Секунду, звіряю дані'); return; }
+    if (act !== 'wipe') ui.wipe = 0;
+    if (act === 'tab') {
+      if (ui.tab !== v) { ui.tab = v; haptic('sel'); render(); window.scrollTo(0, 0); }
+    } else if (act === 'day') {
+      ui.day = +v; haptic('sel'); render();
+    } else if (act === 'tick') {
+      iso = C.diso(V.tn + ui.day); rec = dayRec(iso); before = C.bits(rec.m);
+      rec.m ^= 1 << +v; after = C.bits(rec.m);
+      setDay(iso, rec); haptic(after > before ? 'medium' : 'light'); render();
+      if (before < C.K.NEED && after >= C.K.NEED) { toast('Виліт зараховано'); haptic('ok'); }
+      checkRank(false);
+    } else if (act === 'leave') {
+      iso = C.diso(V.tn + ui.day); rec = dayRec(iso);
+      var ls = C.leaveState(V.days, iso, V.t);
+      if (!ls.can) return;
+      rec.L = !ls.on; setDay(iso, rec); haptic(rec.L ? 'ok' : 'light'); render();
+      toast(rec.L ? 'Звільнення взято' : 'Звільнення скасовано');
+    } else if (act === 'fast') {
+      rec = dayRec(V.t);
+      rec.F = !V.fast.on === V.fast.auto ? null : (V.fast.on ? 0 : 1);
+      setDay(V.t, rec); haptic('light'); render();
+    } else if (act === 'set') {
+      S.meta[v] = (v === 'fw' ? S.meta.fw === 1 : S.meta[v] !== 0) ? 0 : 1;
+      saveMeta(); haptic('light'); render();
+    } else if (act === 'food') {
+      ui.food = v; haptic('sel'); render();
+    } else if (act === 'pan') {
+      toggleIn('pn', v); haptic('light'); render();
+    } else if (act === 'pan-clear') {
+      S.meta.pn = []; saveMeta(); render();
+    } else if (act === 'shop') {
+      toggleIn('sh', v); haptic('light'); render();
+    } else if (act === 'shop-clear') {
+      S.meta.sh = []; saveMeta(); render();
+    } else if (act === 'sp') {
+      added = toggleIn('sp', +v); haptic(added ? 'medium' : 'light'); render();
+      if (added) toast('Спецзавдання виконано: плюс 30 хвилин нальоту');
+      checkRank(false);
+    } else if (act === 'submit') {
+      submitDay();
+    } else if (act === 'rec') {
+      openRecipe(v, el.getAttribute('data-f'));
+    } else if (act === 'rec-close') {
+      closeRecipe();
+    } else if (act === 'copy') {
+      ui.report = C.report(V.days, V.t, metaArr('sp').length, S.meta.rk || 0);
+      render(); copyText(ui.report);
+    } else if (act === 'wipe') {
+      clearTimeout(wipeTimer);
+      if (!ui.wipe) {
+        ui.wipe = 1; haptic('warn'); render();
+        wipeTimer = setTimeout(function () { if (ui.wipe) { ui.wipe = 0; render(); } }, 6000);
+      } else {
+        ui.wipe = 0; ui.report = ''; wipeAll(); render(); toast('Прогрес стерто');
+      }
+    }
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeRecipe(); });
+
+  /* ---------- старт ---------- */
+  applyTheme();
+  loadLocal();
+  buildAltimeter();
+  busy = cloudOK;
+  render();
+  if (tg) {
+    try {
+      tg.ready(); tg.expand();
+      if (ver('7.7')) tg.disableVerticalSwipes();
+      tg.onEvent('themeChanged', applyTheme);
+      if (inTg && tg.BackButton) tg.BackButton.onClick(closeRecipe);
+    } catch (e) {}
+  }
+  if (!inTg && window.matchMedia) {
+    try { window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) {}
+  }
+  pull(function () { busy = false; render(); checkRank(true); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { flush(); return; }
+    if (!busy) pull(function (changed) { if (changed) render(); checkRank(true); });
+    if (C.isoOf(new Date()) !== V.t) { ui.day = 0; render(); }
+  });
+  setInterval(function () { if (C.isoOf(new Date()) !== V.t) { ui.day = 0; render(); } }, 30000);
+})();
+</script>
+</body>
+</html>
