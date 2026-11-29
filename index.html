@@ -484,11 +484,11 @@ span.chip{color:var(--text2);border-style:dashed}
   var CAT_ORDER = ['b', 'p', 'd', 's'];
   var RECIPES = [
     { id: 'omelette_veg', n: 'Омлет з овочами', c: 'b', t: 10, por: '2 порції', keep: 'Їж одразу, не зберігай.',
-      ing: [['eggs', '4 шт.'], ['tomato', '1 шт.'], ['pepper', 'половина'], ['milk', '4 ст. л.', 1], ['oil', '1 ч. л.'], ['salt', 'щіпка']],
+      ing: [['eggs', '4 шт.'], ['tomato', '1 шт.'], ['onion', 'половина'], ['milk', '4 ст. л.', 1], ['oil', '1 ч. л.'], ['salt', 'щіпка']],
       steps: [
-        'Помідор і перець наріж кубиками.',
+        'Помідор наріж кубиками, цибулю дрібно.',
         'Яйця розбий у миску, додай сіль і молоко, якщо є. Збий виделкою.',
-        'Розігрій сковорідку з олією на середньому вогні. Овочі обсмаж 2 хвилини.',
+        'Розігрій сковорідку з олією на середньому вогні. Цибулю обсмаж 2 хвилини, додай помідор ще на 1 хвилину.',
         'Влий яйця, накрий кришкою, зменш вогонь до малого.',
         'Готуй 4–5 хвилин. Готово, коли верх схопився і не рідкий.'
       ] },
@@ -647,12 +647,12 @@ span.chip{color:var(--text2);border-style:dashed}
       ] },
     { id: 'chicken_stew', n: 'Курка, тушкована з овочами', c: 'p', t: 40, kd: 3, por: '4 порції', meat: 1,
       keep: 'У холодильнику до 3 днів у закритому контейнері. Розігрівай до гарячого.',
-      ing: [['chicken', '600 г (2–3 шматки)'], ['carrot', '1 шт.'], ['onion', '1 шт.'], ['pepper', '1 шт.'], ['paste', '1 ст. л.'], ['oil', '1 ст. л.'], ['salt', '1 ч. л. без гірки'], ['water', '1 склянка']],
+      ing: [['chicken', '600 г (2–3 шматки)'], ['carrot', '2 шт.'], ['onion', '2 шт.'], ['paste', '1 ст. л.'], ['oil', '1 ст. л.'], ['salt', '1 ч. л. без гірки'], ['water', '1 склянка']],
       steps: [
-        'Цибулю наріж дрібно, моркву кружальцями, перець смужками. Потім наріж курку кубиками 2–3 см.',
+        'Цибулю наріж дрібно, моркву кружальцями. Потім наріж курку кубиками 2–3 см.',
         'Після сирої курки помий із засобом руки, ніж і дошку.',
         'У глибокій сковорідці або каструлі розігрій олію на середньому вогні. Курку обсмаж 5 хвилин і помішуй, доки не побіліє з усіх боків.',
-        'Додай цибулю, моркву й перець, смаж ще 4 хвилини.',
+        'Додай цибулю й моркву, смаж ще 4 хвилини.',
         'Додай томатну пасту, сіль і склянку води, перемішай. Закипить — малий вогонь, кришка, 20 хвилин.',
         'Перевір: розріж найбільший шматок. Усередині біле, сік прозорий — готово.'
       ] },
@@ -679,13 +679,13 @@ span.chip{color:var(--text2);border-style:dashed}
       ] },
     { id: 'fish_veg', n: 'Філе риби з овочами в духовці', c: 'p', t: 40, kd: 2, por: '4 порції', fish: 1,
       keep: 'У холодильнику до 2 днів у закритому контейнері.',
-      ing: [['fish', '600 г'], ['zucchini', '1 невеликий'], ['pepper', '1 шт.'], ['onion', '1 шт.'], ['oil', '2 ст. л.'], ['salt', '1 ч. л. без гірки'], ['lemon', 'половина', 1]],
+      ing: [['fish', '600 г'], ['carrot', '2 шт.'], ['onion', '2 шт.'], ['oil', '2 ст. л.'], ['salt', '1 ч. л. без гірки'], ['bpepper', 'щіпка'], ['lemon', 'половина', 1]],
       steps: [
         'Заморожене філе звечора переклади з морозилки в холодильник у мисці. На столі не розморожуй.',
         'Увімкни духовку на 200 °C. Форму застели пергаментом.',
-        'Кабачок наріж півкружальцями завтовшки 1 см, перець і цибулю смужками. Перемішай у формі з ложкою олії і половиною солі. Постав у духовку на 10 хвилин.',
-        'Філе обсуши паперовим рушником, натри рештою солі й олії.',
-        'Вийми форму, поклади філе на овочі в один шар, збризни соком лимона. Запікай ще 12–15 хвилин.',
+        'Моркву натри на великій тертці, цибулю наріж півкільцями. Перемішай у формі з ложкою олії і половиною солі. Постав у духовку на 10 хвилин.',
+        'Філе обсуши паперовим рушником, натри рештою солі, перцем і олією.',
+        'Вийми форму, перемішай овочі, поклади філе зверху в один шар, збризни соком лимона. Запікай ще 12–15 хвилин.',
         'Перевір: риба біла, непрозора й легко ділиться виделкою на пластівці — готово.',
         'Остиглу рибу з овочами переклади в контейнер і постав у холодильник.'
       ] },
@@ -765,13 +765,13 @@ span.chip{color:var(--text2);border-style:dashed}
         'Виклади філе й смаж 3–4 хвилини, не рухай. Обережно переверни широкою лопаткою, смаж ще 3 хвилини.',
         'Перевір: риба біла, непрозора й легко ділиться виделкою на пластівці — готово. Збризни соком лимона.'
       ] },
-    { id: 'chicken_veg_pan', n: 'Курка з овочами на сковорідці', c: 'd', t: 15, por: '2 порції', meat: 1, keep: 'У холодильнику до 3 днів.',
-      ing: [['chicken', '300 г (1 велике філе)'], ['pepper', '1 шт.'], ['zucchini', '1 невеликий'], ['onion', '1 шт.'], ['oil', '1 ст. л.'], ['salt', 'пів чайної ложки'], ['bpepper', 'щіпка']],
+    { id: 'chicken_veg_pan', n: 'Курка з капустою й морквою на сковорідці', c: 'd', t: 15, por: '2 порції', meat: 1, keep: 'У холодильнику до 3 днів.',
+      ing: [['chicken', '300 г (1 велике філе)'], ['cabbage', '300 г (товста скибка качана)'], ['carrot', '1 шт.'], ['onion', '1 шт.'], ['oil', '1 ст. л.'], ['salt', 'пів чайної ложки'], ['bpepper', 'щіпка']],
       steps: [
-        'Перець і цибулю наріж смужками, кабачок півкружальцями завтовшки 1 см. Потім наріж курку смужками завтовшки 1 см.',
+        'Капусту наріж тонкою соломкою, моркву натри на великій тертці, цибулю наріж півкільцями. Потім наріж курку смужками завтовшки 1 см.',
         'Після сирої курки помий із засобом руки, ніж і дошку.',
         'Розігрій сковорідку з олією на сильному вогні. Курку смаж 5 хвилин і помішуй, доки не побіліє з усіх боків.',
-        'Додай овочі, посоли, поперчи. Смаж ще 5–6 хвилин на середньому вогні.',
+        'Додай овочі, посоли, поперчи. Смаж ще 6–7 хвилин на середньому вогні й помішуй, доки капуста не стане м’якшою.',
         'Перевір: розріж найбільший шматок курки. Усередині біле, сік прозорий — готово.'
       ] },
     { id: 'pasta_tuna', n: 'Макарони з тунцем і помідорами', c: 'd', t: 15, por: '2 порції', fish: 1,
@@ -795,13 +795,31 @@ span.chip{color:var(--text2);border-style:dashed}
       ] },
     { id: 'egg_rice', n: 'Рис з яйцем і овочами', c: 'd', t: 12, tn: '12 хв з готовим рисом', por: '2 порції',
       keep: 'Їж одразу. Розігрітий рис удруге не зберігай.',
-      ing: [['rice', '2 склянки', 0, 'готовий рис'], ['eggs', '2 шт.'], ['carrot', '1 шт.'], ['pepper', '1 шт.'], ['oil', '1 ст. л.'], ['salt', 'щіпка']],
+      ing: [['rice', '2 склянки', 0, 'готовий рис'], ['eggs', '2 шт.'], ['carrot', '1 шт.'], ['onion', '1 шт.'], ['oil', '1 ст. л.'], ['salt', 'щіпка']],
       steps: [
         'Якщо готового рису немає, звари його за рецептом «Рис», це 30 хвилин.',
-        'Моркву натри на тертці, перець наріж кубиками.',
+        'Моркву натри на тертці, цибулю наріж дрібно.',
         'Розігрій сковорідку з олією на середньому вогні. Овочі обсмаж 4 хвилини.',
         'Додай рис, перемішай і прогрівай 3–4 хвилини. Він має бути гарячий увесь.',
         'Зсунь рис до краю. На вільне місце розбий яйця, посоли, мішай 1–2 хвилини, доки не схопляться. Перемішай з рисом.'
+      ] },
+    { id: 'cabbage_pan', n: 'Капуста з морквою на сковорідці', c: 'd', t: 15, por: '2 порції', keep: 'У холодильнику до 2 днів.',
+      ing: [['cabbage', '400 г (чверть качана)'], ['carrot', '1 шт.'], ['onion', '1 шт.'], ['garlic', '1 зубчик'], ['oil', '1 ст. л.'], ['salt', 'пів чайної ложки']],
+      steps: [
+        'Капусту наріж тонкою соломкою, моркву натри на великій тертці, цибулю наріж півкільцями.',
+        'Розігрій сковорідку з олією на сильному вогні. Цибулю й моркву смаж 3 хвилини.',
+        'Додай капусту, посоли, перемішай. Смаж 5 хвилин і помішуй.',
+        'Додай посічений часник і 3 столові ложки води, накрий кришкою, зменш вогонь до середнього. Готуй ще 4 хвилини.',
+        'Готово, коли капуста м’яка, але ще трохи хрумка.'
+      ] },
+    { id: 'bean_egg_salad', n: 'Салат з квасолею, яйцем і морквою', c: 'd', t: 10, tn: '10 хв з вареними яйцями', por: '2 порції',
+      keep: 'Їж того ж дня. Залишок у холодильнику до наступного дня.',
+      ing: [['beans', '1 банка (400 г)'], ['eggs', '2 шт.', 0, 'варені яйця'], ['carrot', '1 шт.'], ['onion', 'половина'], ['oil', '1 ст. л.'], ['salt', 'щіпка'], ['greens', 'кілька гілочок', 1]],
+      steps: [
+        'Якщо варених яєць немає, звари їх за рецептом «Варені яйця», це 20 хвилин.',
+        'Відкрий банку, злий рідину, промий квасолю в ситі.',
+        'Моркву натри на великій тертці, цибулю наріж дуже дрібно. Яйця почисть і наріж кубиками завбільшки 1 см.',
+        'Змішай усе в мисці, додай олію і сіль.'
       ] },
     { id: 'tuna_salad', n: 'Салат з тунцем і яйцем', c: 'd', t: 10, tn: '10 хв з вареними яйцями', por: '2 порції', fish: 1,
       keep: 'Їж того ж дня.',
@@ -849,6 +867,21 @@ span.chip{color:var(--text2);border-style:dashed}
       steps: [
         'Яблуко помий і наріж часточками.',
         'Додай жменю горіхів: стільки, скільки вміщається в долоні.',
+        'Зручно взяти із собою в контейнері.'
+      ] },
+    { id: 'cottage_apple', n: 'Сир з яблуком', c: 's', t: 3, por: '1 порція', dairy: 1,
+      keep: 'Їж одразу. Відкритий сир тримай у холодильнику до 2 днів.',
+      ing: [['cottage', '1 пачка (200 г)'], ['apple', '1 шт.'], ['yogurt', '2 ст. л.', 1]],
+      steps: [
+        'Виклади сир у миску. Якщо він сухий, додай 2 ложки йогурту і розімни виделкою.',
+        'Яблуко помий, наріж кубиками завбільшки 1 см.',
+        'Перемішай яблуко із сиром.'
+      ] },
+    { id: 'apple_carrot', n: 'Яблуко й морква', c: 's', t: 3, por: '1 порція', keep: 'Нарізане з’їж за 2–3 години.',
+      ing: [['apple', '1 шт.'], ['carrot', '1 шт.']],
+      steps: [
+        'Яблуко помий, моркву почисть.',
+        'Наріж яблуко часточками, моркву брусочками завдовжки з палець: 1 яблуко і 1 морква.',
         'Зручно взяти із собою в контейнері.'
       ] },
     { id: 'veg_hummus', n: 'Морква й огірок з хумусом', c: 's', t: 5, por: '1 порція',
@@ -916,7 +949,7 @@ span.chip{color:var(--text2);border-style:dashed}
   /* ---------- тижневий план ---------- */
   /* скільки купити на одне готування: грами, мілілітри або штуки. Необов’язкове й базове сюди не входить. */
   var NEED = {
-    omelette_veg: { eggs: 4, tomato: 1, pepper: 0.5 },
+    omelette_veg: { eggs: 4, tomato: 1, onion: 0.5 },
     eggs_tomato: { eggs: 4, tomato: 2 },
     oats_overnight: { oats: 100, milk: 250, banana: 1 },
     oats_stove: { oats: 50, banana: 1 },
@@ -945,21 +978,25 @@ span.chip{color:var(--text2);border-style:dashed}
     toast_egg: { bread: 2, eggs: 2, tomato: 1 },
     cottage_greens: { cottage: 200, greens: 1, cucumber: 1, bread: 2 },
     pasta: { pasta: 250 },
-    chicken_stew: { chicken: 600, carrot: 1, onion: 1, pepper: 1, paste: 1 },
+    chicken_stew: { chicken: 600, carrot: 2, onion: 2, paste: 1 },
     chicken_soup: { chicken: 400, potato: 300, carrot: 1, onion: 1, pasta: 80 },
     bean_soup: { beans: 1, potato: 300, carrot: 1, onion: 1, paste: 1 },
-    fish_veg: { fish: 600, zucchini: 1, pepper: 1, onion: 1 },
+    fish_veg: { fish: 600, carrot: 2, onion: 2 },
     fish_pan: { fish: 400 },
-    chicken_veg_pan: { chicken: 300, pepper: 1, zucchini: 1, onion: 1 },
+    chicken_veg_pan: { chicken: 300, cabbage: 300, carrot: 1, onion: 1 },
     pasta_tuna: { pasta: 160, tuna: 1, tomato: 2, garlic: 1 },
     pasta_mushrooms: { pasta: 160, mushrooms: 300, onion: 1, garlic: 1 },
-    egg_rice: { eggs: 2, carrot: 1, pepper: 1 },
+    egg_rice: { eggs: 2, carrot: 1, onion: 1 },
+    cabbage_pan: { cabbage: 400, carrot: 1, onion: 1, garlic: 1 },
+    bean_egg_salad: { beans: 1, carrot: 1, onion: 0.5 },
+    cottage_apple: { cottage: 200, apple: 1 },
+    apple_carrot: { apple: 1, carrot: 1 },
     tuna_salad: { tuna: 1, cucumber: 1, tomato: 1 },
     veg_hummus: { carrot: 1, cucumber: 1, hummus: 1 },
     sandwich_tuna: { bread: 2, tuna: 0.5, cucumber: 0.5 }
   };
   /* страва береться з готової заготовки: вона має бути в холодильнику */
-  var FROM_PREP = { rice_tuna: 'rice', egg_rice: 'rice', buckwheat_mushrooms: 'buckwheat', sandwich_egg: 'eggs_boiled', tuna_salad: 'eggs_boiled' };
+  var FROM_PREP = { rice_tuna: 'rice', egg_rice: 'rice', buckwheat_mushrooms: 'buckwheat', sandwich_egg: 'eggs_boiled', tuna_salad: 'eggs_boiled', bean_egg_salad: 'eggs_boiled' };
   var SIDES = {
     veg: { t: 'огірок і помідор', need: { cucumber: 1, tomato: 1 } },
     fresh: { t: 'свіжі овочі', need: { cucumber: 1, tomato: 1 } },
@@ -999,43 +1036,43 @@ span.chip{color:var(--text2);border-style:dashed}
   var SNACK = [[
     [['apple_nuts']],
     [['sandwich_egg']],
-    [['yogurt_oats_apple'], ['apple_nuts']],
-    [['sandwich_hummus']],
+    [['yogurt_oats_apple'], ['apple_carrot']],
+    [['cottage_apple'], ['apple_carrot']],
     [['apple_nuts']],
-    [['cottage_banana'], ['sandwich_hummus']],
+    [['cottage_banana'], ['apple_carrot']],
     [['yogurt_oats_apple'], ['apple_nuts']]
   ], [
-    [['veg_hummus']],
+    [['apple_carrot']],
     [['sandwich_egg']],
-    [['sandwich_tuna'], ['apple_nuts']],
-    [['apple_nuts']],
-    [['cottage_banana'], ['veg_hummus']],
     [['yogurt_oats_apple'], ['apple_nuts']],
-    [['sandwich_hummus']]
+    [['apple_nuts']],
+    [['cottage_apple'], ['apple_carrot']],
+    [['cottage_banana'], ['apple_carrot']],
+    [['apple_nuts']]
   ]];
   var LUNCH = [
     { 0: [['eggs_tomato', '~breadveg']], 6: [['bean_salad', '~bread']] },
-    { 0: [['eggs_tomato', '~breadveg']], 6: [['pasta_tuna', '~veg'], ['pasta_mushrooms', '~veg']] }
+    { 0: [['eggs_tomato', '~breadveg']], 6: [['pasta_mushrooms', '~veg']] }
   ];
   /* вечері: n звичайний тиждень, ff піст з рибою, fn піст без риби; у кожному тиждень А і тиждень Б */
   var DINNER = {
     n: [
-      [['chicken_baked', 'buckwheat', 'slaw'], ['chicken_baked', 'buckwheat', '~veg'], ['chicken_baked', 'buckwheat', 'veg_pan'],
-        ['fish_baked', 'rice', 'slaw'], ['fish_baked', 'rice', '~veg'], ['rice_tuna', 'slaw'], ['mushrooms_onion', 'rice', '~fresh']],
-      [['chicken_stew', 'pasta', '~veg'], ['chicken_stew', 'pasta', '~fresh'], ['tuna_salad', '~bread'],
+      [['chicken_baked', 'buckwheat', 'slaw'], ['chicken_baked', 'buckwheat', '~veg'], ['chicken_baked', 'buckwheat', 'cabbage_pan'],
+        ['fish_baked', 'rice', 'slaw'], ['fish_baked', 'rice', '~veg'], ['egg_rice', 'slaw'], ['mushrooms_onion', 'rice', '~fresh']],
+      [['chicken_stew', 'pasta', '~veg'], ['chicken_stew', 'pasta', '~fresh'], ['bean_egg_salad', '~bread'],
         ['chicken_soup', '~breadveg'], ['fish_pan', 'potato_baked', '~veg'], ['chicken_soup', '~breadveg'], ['chicken_veg_pan', 'potato_baked']]
     ],
     ff: [
       [['fish_baked', 'buckwheat', 'slaw'], ['fish_baked', 'buckwheat', '~veg'], ['buckwheat_mushrooms', 'slaw'],
-        ['lentils', 'rice', 'slaw'], ['lentils', 'rice', 'veg_pan'], ['rice_tuna', 'slaw'], ['mushrooms_onion', 'rice', '~fresh']],
+        ['lentils', 'rice', 'slaw'], ['lentils', 'rice', 'cabbage_pan'], ['egg_rice', 'slaw'], ['mushrooms_onion', 'rice', '~fresh']],
       [['fish_veg', 'rice', '~fresh'], ['fish_veg', 'rice', '~veg'], ['egg_rice', '~veg'],
-        ['bean_soup', '~breadveg'], ['fish_pan', 'potato_baked', '~veg'], ['bean_soup', '~breadveg'], ['veg_pan', 'potato_baked', 'eggs_boiled']]
+        ['bean_soup', '~breadveg'], ['fish_pan', 'potato_baked', '~veg'], ['bean_soup', '~breadveg'], ['cabbage_pan', 'potato_baked', 'eggs_boiled']]
     ],
     fn: [
       [['lentils', 'buckwheat', 'slaw'], ['lentils', 'buckwheat', '~veg'], ['buckwheat_mushrooms', 'slaw'],
         ['cabbage_stewed', 'rice', 'eggs_boiled'], ['beans_tomato', 'rice', 'cabbage_stewed'], ['mushrooms_onion', 'rice', '~veg'], ['potato_baked', 'eggs_boiled', '~fresh']],
       [['bean_soup', '~breadveg'], ['mushrooms_onion', 'potato_baked', '~veg'], ['bean_soup', 'eggs_boiled', '~breadcuc'],
-        ['beans_tomato', 'rice', '~veg'], ['mushrooms_onion', 'rice', '~fresh'], ['egg_rice', '~veg'], ['veg_pan', 'eggs_boiled', '~bread']]
+        ['beans_tomato', 'rice', '~veg'], ['mushrooms_onion', 'rice', '~fresh'], ['egg_rice', '~veg'], ['cabbage_pan', 'eggs_boiled', '~bread']]
     ]
   };
 
@@ -1135,7 +1172,7 @@ span.chip{color:var(--text2);border-style:dashed}
     n: {
       sun: { uses: ['chicken_stew', 'pasta', 'eggs_boiled'],
         steps: [
-          [0, 'Цибулю наріж дрібно, моркву кружальцями, перець смужками. Потім наріж курку кубиками 2–3 см. Після сирої курки помий із засобом дошку, ніж і руки.'],
+          [0, 'Цибулю наріж дрібно, моркву кружальцями. Потім наріж курку кубиками 2–3 см. Після сирої курки помий із засобом дошку, ніж і руки.'],
           [10, 'У глибокій сковорідці розігрій олію на середньому вогні. Курку обсмаж 5 хвилин, доки не побіліє, додай овочі, смаж ще 4 хвилини.'],
           [20, 'Додай до курки томатну пасту, сіль і склянку води. Закипить — малий вогонь, кришка, 20 хвилин.'],
           [22, T_EGGS],
@@ -1163,11 +1200,11 @@ span.chip{color:var(--text2);border-style:dashed}
     ff: {
       sun: { uses: ['fish_veg', 'rice', 'eggs_boiled'], pre: T_THAW,
         steps: [
-          [0, 'Увімкни духовку на 200 °C, форму застели пергаментом. Кабачок наріж півкружальцями, перець і цибулю смужками, перемішай у формі з ложкою олії і сіллю.'],
+          [0, 'Увімкни духовку на 200 °C, форму застели пергаментом. Моркву натри на великій тертці, цибулю наріж півкільцями, перемішай у формі з ложкою олії і сіллю.'],
           [8, 'Овочі в духовку на 10 хвилин.'],
           [10, T_RICE], [14, T_EGGS],
           [16, 'Філе обсуши паперовим рушником, натри сіллю й олією.'],
-          [19, 'Вийми форму, поклади філе на овочі в один шар. Назад у духовку на 12–15 хвилин. Постав таймер.'],
+          [19, 'Вийми форму, перемішай овочі, поклади філе зверху в один шар. Назад у духовку на 12–15 хвилин. Постав таймер.'],
           [28, T_EGGS_OFF], [31, T_RICE_OFF], [33, T_FISH2],
           [41, 'Рис розпуш виделкою. Поки все остигає, помий посуд.'],
           [55, T_PACK_RICE]
