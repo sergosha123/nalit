@@ -7,3 +7,4 @@ state.json.bad
 bot.py
 *.log
 __pycache__/
+claude_key.txt
