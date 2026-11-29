@@ -967,6 +967,15 @@ span.chip{color:var(--text2);border-style:dashed}
     breadcuc: { t: 'хліб і огірок', need: { bread: 2, cucumber: 0.5 } },
     breadveg: { t: 'хліб і свіжі овочі', need: { bread: 2, cucumber: 0.5, tomato: 1 } }
   };
+  /* З листопада по квітень огірки й помідори дорогі, тому до страви йдуть капуста, морква і яблуко: дешево і є всюди. */
+  var SIDES_COLD = {
+    veg: { t: 'капуста з морквою', need: { cabbage: 150, carrot: 0.5 } },
+    fresh: { t: 'терта морква з яблуком', need: { carrot: 1, apple: 0.5 } },
+    breadcuc: { t: 'хліб і морква', need: { bread: 2, carrot: 1 } },
+    breadveg: { t: 'хліб і капуста з морквою', need: { bread: 2, cabbage: 150, carrot: 0.5 } }
+  };
+  function coldSeason(n) { var m = parts(n).m; return m >= 11 || m <= 4; }
+  function sideOf(key, n) { return (coldSeason(n) && SIDES_COLD[key]) || SIDES[key]; }
   /* План має два тижні, А і Б, вони чергуються: weekVar дає 0 або 1 для тижня з неділі по суботу.
      Індекс усередині тижня = день тижня (0 неділя … 6 субота). Кілька варіантів: береться перший, дозволений сьогодні. */
   function weekVar(n) { return (((n - dow(n) - 3) / 7) % 2 + 2) % 2; }
@@ -1185,8 +1194,12 @@ span.chip{color:var(--text2);border-style:dashed}
     }
     return alts[alts.length - 1];
   }
-  function slot(list) {
-    return list.map(function (x) { return x.charAt(0) === '~' ? { t: SIDES[x.slice(1)].t, side: x.slice(1) } : { r: x, n: RBY[x].n }; });
+  function slot(list, n) {
+    return list.map(function (x) {
+      if (x.charAt(0) !== '~') return { r: x, n: RBY[x].n };
+      var sd = sideOf(x.slice(1), n);
+      return { t: sd.t, side: x.slice(1), need: sd.need };
+    });
   }
   /* тиждень ділиться на два блоки: неділя–вівторок їсть заготовки неділі, середа–субота — заготовки середи.
      Якщо в блоці є хоч один пісний день, увесь блок готується пісним. */
@@ -1203,8 +1216,8 @@ span.chip{color:var(--text2);border-style:dashed}
   }
   function dayPlan(n, set, ov) {
     var mode = blockMode(blockStart(n), set, ov), w = dow(n), v = weekVar(n);
-    return { n: n, w: w, v: v, mode: mode, b: slot(pick(BREAKFAST[v][w], mode)), l: LUNCH[v][w] ? slot(pick(LUNCH[v][w], mode)) : null,
-      s: slot(pick(SNACK[v][w], mode)), d: slot(DINNER[mode.key][v][w]) };
+    return { n: n, w: w, v: v, mode: mode, b: slot(pick(BREAKFAST[v][w], mode), n), l: LUNCH[v][w] ? slot(pick(LUNCH[v][w], mode), n) : null,
+      s: slot(pick(SNACK[v][w], mode), n), d: slot(DINNER[mode.key][v][w], n) };
   }
   /* чи треба до дня n розморозити філе: воно йде в заготовку цього дня або в страву, яку готують цього дня */
   function rawFish(id) { return RBY[id].ing.some(function (g) { return [].concat(g[0]).indexOf('fish') >= 0; }); }
@@ -1243,7 +1256,7 @@ span.chip{color:var(--text2);border-style:dashed}
         var dp = dayPlan(bs + k, set, ov);
         [dp.b, dp.l || [], dp.s, dp.d].forEach(function (sl) {
           sl.forEach(function (it) {
-            if (it.side) add(SIDES[it.side].need);
+            if (it.side) add(it.need);
             else if (!inPrep[it.r]) add(NEED[it.r]);
           });
         });
@@ -1383,7 +1396,7 @@ span.chip{color:var(--text2);border-style:dashed}
     RANKS: RANKS, rankIndex: rankIndex, rankProgress: rankProgress,
     easter: easter, fastPeriods: fastPeriods, calendarFast: calendarFast, nextFast: nextFast, fastInfo: fastInfo, modeOf: modeOf,
     mergeStores: mergeStores,
-    P: P, PGROUPS: PGROUPS, CATS: CATS, CAT_ORDER: CAT_ORDER, RECIPES: RECIPES, RBY: RBY, NEED: NEED, FROM_PREP: FROM_PREP, SIDES: SIDES, PREP: PREP,
+    P: P, PGROUPS: PGROUPS, CATS: CATS, CAT_ORDER: CAT_ORDER, RECIPES: RECIPES, RBY: RBY, NEED: NEED, FROM_PREP: FROM_PREP, SIDES: SIDES, SIDES_COLD: SIDES_COLD, coldSeason: coldSeason, PREP: PREP,
     allowed: allowed, productAllowed: productAllowed, ingredients: ingredients, suggest: suggest,
     weekVar: weekVar, thawFor: thawFor, blockStart: blockStart, blockLen: blockLen, blockMode: blockMode, blockPlan: blockPlan, dayPlan: dayPlan, planFor: planFor,
     shopWeekStart: shopWeekStart, shopFor: shopFor,
